@@ -20,7 +20,7 @@ the top-level configuration object.
 
 ### *class* eikon.config._schema.PathsConfig(\*, output_dir=PosixPath('figures'), styles_dir=PosixPath('styles'), specs_dir=PosixPath('specs'), data_dir=PosixPath('data'))
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Configurable directory paths, stored relative to the project root.
 
@@ -52,43 +52,43 @@ Directory containing data sources for figures.
 
 ### *class* eikon.config._schema.ExportDefaults(\*, formats=(ExportFormat.PDF, ), dpi=300, transparent=False, bbox_inches='tight', pad_inches=0.1, metadata=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Default export settings applied to all figures unless overridden.
 
 <a id="eikon.config._schema.ExportDefaults.formats"></a>
 
-#### formats *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[ExportFormat](types.md#eikon._types.ExportFormat), ...]*
+#### formats *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[ExportFormat](types.md#eikon._types.ExportFormat), ...]*
 
 File formats to export.
 
 <a id="eikon.config._schema.ExportDefaults.dpi"></a>
 
-#### dpi *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### dpi *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Resolution in dots per inch.
 
 <a id="eikon.config._schema.ExportDefaults.transparent"></a>
 
-#### transparent *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### transparent *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Whether to export with a transparent background.
 
 <a id="eikon.config._schema.ExportDefaults.bbox_inches"></a>
 
-#### bbox_inches *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### bbox_inches *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Bounding box setting passed to `matplotlib.figure.Figure.savefig`.
 
 <a id="eikon.config._schema.ExportDefaults.pad_inches"></a>
 
-#### pad_inches *: [float](https://docs.python.org/3/library/functions.html#float)*
+#### pad_inches *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
 Padding around the figure when using `bbox_inches='tight'`.
 
 <a id="eikon.config._schema.ExportDefaults.metadata"></a>
 
-#### metadata *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### metadata *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Metadata fields injected into exported files.
 
@@ -96,31 +96,31 @@ Metadata fields injected into exported files.
 
 ### *class* eikon.config._schema.StyleDefaults(\*, base_style='default', font_family='sans-serif', font_size=10.0, figure_size=(6.4, 4.8))
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Default style settings applied to all figures unless overridden.
 
 <a id="eikon.config._schema.StyleDefaults.base_style"></a>
 
-#### base_style *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### base_style *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Name of the base matplotlib or eikon style preset.
 
 <a id="eikon.config._schema.StyleDefaults.font_family"></a>
 
-#### font_family *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### font_family *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Font family name.
 
 <a id="eikon.config._schema.StyleDefaults.font_size"></a>
 
-#### font_size *: [float](https://docs.python.org/3/library/functions.html#float)*
+#### font_size *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
 Base font size in points.
 
 <a id="eikon.config._schema.StyleDefaults.figure_size"></a>
 
-#### figure_size *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[float](https://docs.python.org/3/library/functions.html#float), [float](https://docs.python.org/3/library/functions.html#float)]*
+#### figure_size *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[float](https://docs.python.org/3/builtins/functions.html#float), [float](https://docs.python.org/3/builtins/functions.html#float)]*
 
 Default figure dimensions `(width, height)` in inches.
 
@@ -128,7 +128,7 @@ Default figure dimensions `(width, height)` in inches.
 
 ### *class* eikon.config._schema.ProjectConfig(\*, paths=<factory>, export=<factory>, style=<factory>, registry_file=PosixPath('eikon-registry.yaml'))
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Top-level project configuration, composed from section dataclasses.
 
@@ -164,25 +164,29 @@ Path to the figure registry manifest, relative to project root.
 
 YAML configuration loading and deep merging.
 
-Loads `eikon.yaml` from disk, validates the content, and constructs a
+Loads `eikon.yml` from disk, validates the content, and constructs a
 `ProjectConfig` with proper layered merging of defaults.
 
 <a id="eikon.config._loader.load_config"></a>
 
-### eikon.config._loader.load_config(path=None)
+### eikon.config._loader.load_config(path=None, \*, root=None)
 
 Load and validate the project configuration.
 
 * **Parameters:**
-  **path** (*Path* *,* *optional*) – Explicit path to an `eikon.yaml` file.  If `None`, the file is
-  discovered by walking upward from the current working directory, at
-  the root of a project or in its `config/tools/`.
+  * **path** (*Path* *,* *optional*) – Explicit path to a configuration file, as given by `--config`.  If
+    `None`, the file is located below the project *root*, in its
+    `config/tools/` or at its own level.
+  * **root** (*Path* *,* *optional*) – Project root below which the file is located when *path* is `None`.
+    If `None`, the root is resolved by `discover_project_root()`.
 * **Returns:**
-  Validated project configuration.
+  Validated project configuration, or the built-in defaults when
+  *path* is `None` and the root holds no configuration file.
 * **Return type:**
   [ProjectConfig](#eikon.config._schema.ProjectConfig)
 * **Raises:**
-  * [**ConfigNotFoundError**](types.md#eikon.exceptions.ConfigNotFoundError) – If no configuration file is found.
+  * [**ConfigNotFoundError**](types.md#eikon.exceptions.ConfigNotFoundError) – If the explicit *path* does not exist.
+  * [**ConfigConflictError**](types.md#eikon.exceptions.ConfigConflictError) – If the root holds both `config/tools/eikon.yml` and `eikon.yml`.
   * [**ConfigValidationError**](types.md#eikon.exceptions.ConfigValidationError) – If the configuration fails schema validation.
   * [**ConfigError**](types.md#eikon.exceptions.ConfigError) – If the YAML file cannot be parsed.
 
@@ -194,7 +198,7 @@ Deep-merge an override dictionary into an existing configuration.
 
 * **Parameters:**
   * **base** ([*ProjectConfig*](#eikon.config._schema.ProjectConfig)) – The base configuration to merge onto.
-  * **override** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict)) – A dictionary of overrides (same structure as `eikon.yaml`).
+  * **override** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)) – A dictionary of overrides (same structure as `eikon.yml`).
 * **Returns:**
   A new configuration with overrides applied.
 * **Return type:**
@@ -211,18 +215,20 @@ Path resolution for eikon projects.
 Resolves relative paths from `PathsConfig` against a discovered
 or explicit project root directory.
 
-Project root resolution uses a three-tier strategy:
+Project root resolution follows the command-line conventions of the workspace tools, and stops at
+the first answer:
 
 1. Explicit `project_root` parameter (or `--root` CLI option).
 2. `EIKON_ROOT` environment variable.
-3. Auto-discovery: walk upward from cwd until a directory holds `eikon.yaml`, in its
-   `config/tools/` or at the directory itself.
+3. The nearest ancestor of the current folder that holds `eikon.yml`, in its `config/tools/`
+   or at its own level.
+4. The current folder.
 
 <a id="eikon.config._resolver.ResolvedPaths"></a>
 
 ### *class* eikon.config._resolver.ResolvedPaths(project_root, output_dir, styles_dir, specs_dir, data_dir)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Fully resolved, absolute paths for a project.
 
@@ -269,8 +275,8 @@ Resolve all relative paths against the project root.
 * **Parameters:**
   * **config** ([*PathsConfig*](#eikon.config._schema.PathsConfig)) – Path configuration with relative paths.
   * **project_root** (*Path* *,* *optional*) – Explicit project root (tier 1 — highest priority).  If `None`,
-    falls back to the env var / auto-discovery tiers via
-    [`discover_project_root()`](#eikon.config._resolver.discover_project_root).
+    falls back to the environment variable, the upward search and the
+    current folder via [`discover_project_root()`](#eikon.config._resolver.discover_project_root).
 * **Returns:**
   Fully resolved, absolute paths.
 * **Return type:**
@@ -280,13 +286,14 @@ Resolve all relative paths against the project root.
 
 ### eikon.config._resolver.discover_project_root(start=None)
 
-Resolve the project root using the three-tier strategy.
+Resolve the project root when no explicit root is given.
 
 Resolution order:
 
 1. `EIKON_ROOT` environment variable (if set and non-empty).
-2. Walk upward from *start* (defaults to cwd) until a directory holds
-   `config/tools/eikon.yaml` or `eikon.yaml`.
+2. The nearest ancestor of *start*, *start* included, that holds
+   `config/tools/eikon.yml` or `eikon.yml`.
+3. *start* itself, where eikon then runs on its built-in defaults.
 
 Use the *start* parameter or the env var for environments where the
 working directory is unreliable (CI runners, notebook kernels).
@@ -298,8 +305,6 @@ working directory is unreliable (CI runners, notebook kernels).
   Absolute path to the project root.
 * **Return type:**
   Path
-* **Raises:**
-  [**ConfigNotFoundError**](types.md#eikon.exceptions.ConfigNotFoundError) – If no `eikon.yaml` is found via any method.
 
 <a id="eikon.config._resolver.locate_config"></a>
 
@@ -307,8 +312,10 @@ working directory is unreliable (CI runners, notebook kernels).
 
 Return the configuration file of a project root, or `None` when it holds none.
 
-The file sits in `config/tools/eikon.yaml` or at the root itself, `eikon.yaml`; the file in
-`config/tools/` takes precedence when both exist.
+The file sits in `config/tools/eikon.yml` or at the root itself, `eikon.yml`.
+
+* **Raises:**
+  [**ConfigConflictError**](types.md#eikon.exceptions.ConfigConflictError) – If the root holds both files, so that neither silently wins.
 
 ### Examples
 
@@ -317,13 +324,15 @@ The file sits in `config/tools/eikon.yaml` or at the root itself, `eikon.yaml`; 
 >>> root = Path(tempfile.mkdtemp())
 >>> locate_config(root) is None
 True
->>> _ = (root / "eikon.yaml").write_text("{}")
->>> locate_config(root).relative_to(root).as_posix()
-'eikon.yaml'
 >>> (root / "config" / "tools").mkdir(parents=True)
->>> _ = (root / "config" / "tools" / "eikon.yaml").write_text("{}")
+>>> _ = (root / "config" / "tools" / "eikon.yml").write_text("{}")
 >>> locate_config(root).relative_to(root).as_posix()
-'config/tools/eikon.yaml'
+'config/tools/eikon.yml'
+>>> _ = (root / "eikon.yml").write_text("{}")
+>>> locate_config(root)
+Traceback (most recent call last):
+...
+eikon.exceptions.ConfigConflictError: Two configuration files compete: ...
 ```
 
 <a id="module-eikon.config._session"></a>
@@ -342,7 +351,7 @@ across call sites.
 
 ### *class* eikon.config._session.ProjectSession(config, paths)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Bundled project configuration and resolved paths.
 
@@ -360,24 +369,28 @@ Fully resolved, absolute paths for the project.
 
 <a id="eikon.config._session.ProjectSession.from_config"></a>
 
-#### *classmethod* from_config(config=None, project_root=None, \*, strict=True)
+#### *classmethod* from_config(config=None, project_root=None, \*, config_path=None, strict=True)
 
 Create a session by loading config and resolving paths.
 
 * **Parameters:**
   * **config** ([*ProjectConfig*](#eikon.config._schema.ProjectConfig) *,* *optional*) – Pre-loaded configuration.  If `None`, loads from disk.
   * **project_root** (*Path* *,* *optional*) – Explicit project root directory.  Passed through to
-    `resolve_paths()` as tier-1 override.
-  * **strict** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – If `True` (default), let `ConfigNotFoundError`
-    propagate when no config file or project root is found.
-    If `False`, fall back to built-in defaults and
-    cwd-based paths.
+    `resolve_paths()` as tier-1 override.  If `None`, the root
+    is resolved by `discover_project_root()`.
+  * **config_path** (*Path* *,* *optional*) – Explicit configuration file, as given by `--config`, read relative
+    to the current folder.  If `None`, the configuration file is located
+    below the root; a root without one yields the built-in defaults.
+  * **strict** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – If `True` (default), let `ConfigNotFoundError`
+    propagate when the file named by *config_path* is absent.
+    If `False`, fall back to built-in defaults.
 * **Returns:**
   A fully resolved session.
 * **Return type:**
   [ProjectSession](#eikon.config._session.ProjectSession)
 * **Raises:**
-  [**ConfigNotFoundError**](types.md#eikon.exceptions.ConfigNotFoundError) – If *strict* is `True` and no configuration is found.
+  * [**ConfigNotFoundError**](types.md#eikon.exceptions.ConfigNotFoundError) – If *strict* is `True` and *config_path* names an absent file.
+  * [**ConfigConflictError**](types.md#eikon.exceptions.ConfigConflictError) – If the root holds both `config/tools/eikon.yml` and `eikon.yml`.
 
 <a id="module-eikon.config._validation"></a>
 
@@ -397,11 +410,11 @@ dataclasses, producing descriptive error messages.
 Validate a raw project configuration dictionary.
 
 * **Parameters:**
-  **raw** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict)) – Dictionary loaded from `eikon.yaml`.
+  **raw** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)) – Dictionary loaded from `eikon.yml`.
 * **Returns:**
   Validation error messages.  Empty list means valid.
 * **Return type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="eikon.config._validation.validate_figure_spec"></a>
 
@@ -410,8 +423,8 @@ Validate a raw project configuration dictionary.
 Validate a raw figure specification dictionary.
 
 * **Parameters:**
-  **raw** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict)) – Dictionary loaded from a figure spec YAML file.
+  **raw** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)) – Dictionary loaded from a figure spec YAML file.
 * **Returns:**
   Validation error messages.  Empty list means valid.
 * **Return type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]

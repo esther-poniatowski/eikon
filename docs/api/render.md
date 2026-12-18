@@ -38,7 +38,7 @@ Protocol for a post-processing step applied after all panels are drawn.
 
 * **Parameters:**
   * **figure** (*Figure*) – The matplotlib Figure.
-  * **axes** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Axes* *]*) – Panel-name-to-Axes mapping.
+  * **axes** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Axes* *]*) – Panel-name-to-Axes mapping.
 
 <a id="eikon.render._protocols.DataTransform"></a>
 
@@ -72,7 +72,7 @@ without requiring the user to manage matplotlib or filesystem details.
 
 ### *class* eikon.render._handle.FigureHandle(\*, spec, figure, axes=<factory>, export_paths=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Result of rendering a figure.
 
@@ -90,13 +90,13 @@ The matplotlib `Figure` object.
 
 <a id="eikon.render._handle.FigureHandle.axes"></a>
 
-#### axes *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### axes *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Panel-name-to-`Axes` mapping.
 
 <a id="eikon.render._handle.FigureHandle.export_paths"></a>
 
-#### export_paths *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]*
+#### export_paths *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]*
 
 Format-to-path mapping of exported files (empty if not exported).
 
@@ -113,7 +113,7 @@ Display the figure interactively via `plt.show()`.
 Return the export path for a given format, or `None`.
 
 * **Parameters:**
-  **fmt** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Export format key (e.g. `"pdf"`, `"svg"`).
+  **fmt** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Export format key (e.g. `"pdf"`, `"svg"`).
 
 <a id="eikon.render._handle.FigureHandle.save"></a>
 
@@ -122,12 +122,12 @@ Return the export path for a given format, or `None`.
 Save the figure to a file and optionally close it.
 
 * **Parameters:**
-  * **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *Path*) – Destination file path (e.g. `"output/fig.pdf"`).
+  * **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *Path*) – Destination file path (e.g. `"output/fig.pdf"`).
     Parent directories are created automatically.
-  * **dpi** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Resolution in dots per inch.
-  * **bbox_inches** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Bounding-box option forwarded to
+  * **dpi** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Resolution in dots per inch.
+  * **bbox_inches** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Bounding-box option forwarded to
     `matplotlib.figure.Figure.savefig()`.
-  * **close** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to close the figure after saving (default `True`).
+  * **close** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to close the figure after saving (default `True`).
   * **\*\*kwargs** ([*Any*](https://docs.python.org/3/library/typing.html#typing.Any)) – Extra keyword arguments forwarded to `savefig`.
 * **Returns:**
   The resolved output path.
@@ -156,7 +156,7 @@ public API.
 
 ### *class* eikon.render._context.RenderContext(\*, spec, config, paths, style=None, layout=None, export_formats=(), show=False, overrides=<factory>, data=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Mutable state for a single render pass.
 
@@ -178,37 +178,37 @@ The resolved project configuration.
 
 <a id="eikon.render._context.RenderContext.style"></a>
 
-#### style *: [StyleSheet](style.md#eikon.style._sheet.StyleSheet) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### style *: [StyleSheet](style.md#eikon.style._sheet.StyleSheet) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 The resolved style sheet (set during style resolution).
 
 <a id="eikon.render._context.RenderContext.layout"></a>
 
-#### layout *: [BuiltLayout](layout.md#eikon.layout._builder.BuiltLayout) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### layout *: [BuiltLayout](layout.md#eikon.layout._builder.BuiltLayout) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 The built layout (set during layout building).
 
 <a id="eikon.render._context.RenderContext.export_formats"></a>
 
-#### export_formats *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### export_formats *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 Formats to export (empty = no export).
 
 <a id="eikon.render._context.RenderContext.show"></a>
 
-#### show *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### show *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Whether to display the figure interactively after rendering.
 
 <a id="eikon.render._context.RenderContext.overrides"></a>
 
-#### overrides *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### overrides *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 Per-call keyword overrides.
 
 <a id="eikon.render._context.RenderContext.data"></a>
 
-#### data *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
+#### data *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]]*
 
 <a id="module-eikon.render._data"></a>
 
@@ -265,8 +265,8 @@ Draw a single panel using its registered plot function.
 Draw all panels into their corresponding axes.
 
 * **Parameters:**
-  * **axes** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Axes* *]*) – Panel-name-to-Axes mapping from `BuiltLayout`.
-  * **panels** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*PanelSpec*](spec.md#eikon.spec._panel.PanelSpec) *,*  *...* *]*) – Panel specifications to draw.
+  * **axes** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Axes* *]*) – Panel-name-to-Axes mapping from `BuiltLayout`.
+  * **panels** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*PanelSpec*](spec.md#eikon.spec._panel.PanelSpec) *,*  *...* *]*) – Panel specifications to draw.
 
 <a id="module-eikon.render._pipeline"></a>
 
@@ -292,9 +292,9 @@ Render a figure from its specification — the main pipeline entry point.
     and *resolved_paths*.
   * **config** ([*ProjectConfig*](config.md#eikon.config._schema.ProjectConfig) *,* *optional*) – Project configuration.  Defaults to built-in defaults.
   * **resolved_paths** ([*ResolvedPaths*](config.md#eikon.config._resolver.ResolvedPaths) *,* *optional*) – Pre-resolved paths.
-  * **formats** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Export format names (e.g. `("pdf", "svg")`).  Empty = no export.
-  * **show** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether to display the figure interactively after rendering.
-  * **overrides** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *,* *optional*) – Per-call keyword overrides forwarded to the pipeline.
+  * **formats** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Export format names (e.g. `("pdf", "svg")`).  Empty = no export.
+  * **show** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to display the figure interactively after rendering.
+  * **overrides** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *,* *optional*) – Per-call keyword overrides forwarded to the pipeline.
 * **Returns:**
   A handle to the rendered figure.
 * **Return type:**
@@ -322,4 +322,4 @@ Render margin labels on the figure.
 * **Parameters:**
   * **fig** (*Figure*) – The matplotlib figure to draw on.
   * **built** ([*BuiltLayout*](layout.md#eikon.layout._builder.BuiltLayout)) – The built layout (provides `grid_spec` and `axes`).
-  * **margin_labels** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*MarginLabelSpec*](spec.md#eikon.spec._margin_labels.MarginLabelSpec) *]*) – Mapping from edge name to label spec.
+  * **margin_labels** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*MarginLabelSpec*](spec.md#eikon.spec._margin_labels.MarginLabelSpec) *]*) – Mapping from edge name to label spec.

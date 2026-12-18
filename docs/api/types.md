@@ -39,9 +39,9 @@ Supported export file formats.
 Parse a format string (case-insensitive) into an ExportFormat.
 
 * **Parameters:**
-  **value** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Format name, e.g. `"pdf"`, `"PNG"`.
+  **value** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Format name, e.g. `"pdf"`, `"PNG"`.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If the string does not match any known format.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the string does not match any known format.
 
 <a id="module-eikon.exceptions"></a>
 
@@ -58,7 +58,7 @@ the entire family with a single `except EikonError` clause.
 
 ### *exception* eikon.exceptions.EikonError
 
-Bases: [`Exception`](https://docs.python.org/3/library/exceptions.html#Exception)
+Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exception)
 
 Base exception for all eikon errors.
 
@@ -72,11 +72,22 @@ Configuration loading or validation error.
 
 <a id="eikon.exceptions.ConfigNotFoundError"></a>
 
-### *exception* eikon.exceptions.ConfigNotFoundError(search_root='.')
+### *exception* eikon.exceptions.ConfigNotFoundError(path)
 
 Bases: [`ConfigError`](#eikon.exceptions.ConfigError)
 
-No `eikon.yaml` found in the project hierarchy.
+A configuration file named by `--config` or by a path argument does not exist.
+
+<a id="eikon.exceptions.ConfigConflictError"></a>
+
+### *exception* eikon.exceptions.ConfigConflictError(paths)
+
+Bases: [`ConfigError`](#eikon.exceptions.ConfigError)
+
+A project root holds both `config/tools/eikon.yml` and `eikon.yml`.
+
+* **Parameters:**
+  **paths** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – The competing configuration files.
 
 <a id="eikon.exceptions.ConfigValidationError"></a>
 
@@ -87,7 +98,7 @@ Bases: [`ConfigError`](#eikon.exceptions.ConfigError)
 Schema validation failure with detailed messages.
 
 * **Parameters:**
-  **errors** ([*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Individual validation error messages.
+  **errors** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Individual validation error messages.
 
 <a id="eikon.exceptions.SpecError"></a>
 
@@ -106,7 +117,7 @@ Bases: [`SpecError`](#eikon.exceptions.SpecError)
 Invalid figure specification.
 
 * **Parameters:**
-  **errors** ([*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Individual validation error messages.
+  **errors** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Individual validation error messages.
 
 <a id="eikon.exceptions.StyleError"></a>
 
@@ -125,7 +136,7 @@ Bases: [`StyleError`](#eikon.exceptions.StyleError)
 Referenced style could not be found.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – The style name or path that was not found.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The style name or path that was not found.
 
 <a id="eikon.exceptions.LayoutError"></a>
 
@@ -144,8 +155,8 @@ Bases: [`LayoutError`](#eikon.exceptions.LayoutError)
 Two panels occupy the same grid cells.
 
 * **Parameters:**
-  * **panel_a** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the first overlapping panel.
-  * **panel_b** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the second overlapping panel.
+  * **panel_a** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the first overlapping panel.
+  * **panel_b** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the second overlapping panel.
 
 <a id="eikon.exceptions.RenderError"></a>
 
@@ -164,8 +175,8 @@ Bases: [`RenderError`](#eikon.exceptions.RenderError)
 Referenced plot type is not registered.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – The unrecognized plot type name.
-  * **available** ([*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Currently registered plot type names.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The unrecognized plot type name.
+  * **available** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Currently registered plot type names.
 
 <a id="eikon.exceptions.ExportError"></a>
 

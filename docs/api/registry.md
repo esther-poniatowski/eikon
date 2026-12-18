@@ -19,7 +19,7 @@ entries: registering, querying, removing, and persisting to YAML.
 
 ### *class* eikon.registry._registry.Registry(path)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 In-memory figure registry backed by a YAML manifest.
 
@@ -47,14 +47,14 @@ Persist current entries to the manifest file.
 Register a figure in the registry.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Figure name (unique identifier).
-  * **tags** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Organizational tags.
-  * **group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Grouping key (e.g. `"manuscript-1"`).
-  * **metadata** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*str*](https://docs.python.org/3/library/stdtypes.html#str) *]* *,* *optional*) – Arbitrary metadata fields.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Figure name (unique identifier).
+  * **tags** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Organizational tags.
+  * **group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Grouping key (e.g. `"manuscript-1"`).
+  * **metadata** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]* *,* *optional*) – Arbitrary metadata fields.
   * **on_conflict** ( *{"update"* *,*  *"fail"* *,*  *"skip"}*) – How to handle duplicate names. `"update"` replaces the existing
     entry, `"fail"` raises `RegistryError`, and `"skip"` keeps
     the existing entry.
-  * **spec_path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Path to the figure specification YAML file.
+  * **spec_path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Path to the figure specification YAML file.
 * **Raises:**
   [**RegistryError**](types.md#eikon.exceptions.RegistryError) – If `on_conflict="fail"` and the name already exists.
 
@@ -65,11 +65,11 @@ Register a figure in the registry.
 Get a registry entry by name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Figure name.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Figure name.
 * **Returns:**
   The entry data.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 * **Raises:**
   [**RegistryError**](types.md#eikon.exceptions.RegistryError) – If the name is not registered.
 
@@ -80,7 +80,7 @@ Get a registry entry by name.
 Remove a figure from the registry.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Figure name.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Figure name.
 * **Raises:**
   [**RegistryError**](types.md#eikon.exceptions.RegistryError) – If the name is not registered.
 
@@ -97,13 +97,13 @@ Return a sorted list of all registered figure names.
 Query the registry with optional tag and group filters.
 
 * **Parameters:**
-  * **tags** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Tags to match.  Empty = no tag filter.
-  * **group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Group to match.  Empty = no group filter.
-  * **match_all_tags** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – If `True`, entries must have **all** tags.
+  * **tags** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Tags to match.  Empty = no tag filter.
+  * **group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Group to match.  Empty = no group filter.
+  * **match_all_tags** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – If `True`, entries must have **all** tags.
 * **Returns:**
   Matching entries.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]
 
 <a id="module-eikon.registry._index"></a>
 
@@ -128,7 +128,7 @@ Load the registry manifest from a YAML file.
 * **Returns:**
   Mapping of figure names to their registry entries.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]
 * **Raises:**
   [**RegistryError**](types.md#eikon.exceptions.RegistryError) – If the file exists but is not a valid YAML mapping.
 
@@ -140,7 +140,7 @@ Save the registry manifest to a YAML file.
 
 * **Parameters:**
   * **path** (*Path*) – Path to the manifest file.
-  * **entries** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Mapping of figure names to their registry entries.
+  * **entries** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Mapping of figure names to their registry entries.
 
 <a id="module-eikon.registry._query"></a>
 
@@ -160,14 +160,14 @@ or arbitrary predicates.
 Filter entries that have any (or all) of the given tags.
 
 * **Parameters:**
-  * **entries** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Registry entries to filter.
-  * **tags** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Tags to match against.
-  * **match_all** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – If `True`, an entry must have **all** tags.
+  * **entries** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Registry entries to filter.
+  * **tags** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Tags to match against.
+  * **match_all** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – If `True`, an entry must have **all** tags.
     If `False` (default), an entry must have **any** tag.
 * **Returns:**
   Filtered entries.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]
 
 <a id="eikon.registry._query.filter_by_group"></a>
 
@@ -176,12 +176,12 @@ Filter entries that have any (or all) of the given tags.
 Filter entries belonging to a specific group.
 
 * **Parameters:**
-  * **entries** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Registry entries to filter.
-  * **group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Group name to match.
+  * **entries** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Registry entries to filter.
+  * **group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Group name to match.
 * **Returns:**
   Filtered entries.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]
 
 <a id="eikon.registry._query.filter_entries"></a>
 
@@ -190,14 +190,14 @@ Filter entries belonging to a specific group.
 Apply tag and group filters in sequence.
 
 * **Parameters:**
-  * **entries** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *Any* *]* *]*) – Registry entries to filter.
-  * **tags** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Tags to match.  Empty = no tag filter.
-  * **group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Group name.  Empty = no group filter.
-  * **match_all_tags** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Whether tag matching requires all tags.
+  * **entries** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *]*) – Registry entries to filter.
+  * **tags** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Tags to match.  Empty = no tag filter.
+  * **group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Group name.  Empty = no group filter.
+  * **match_all_tags** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether tag matching requires all tags.
 * **Returns:**
   Filtered entries.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]]
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]]
 
 <a id="module-eikon.registry._locking"></a>
 
@@ -222,7 +222,7 @@ Acquire an exclusive advisory lock on a file.
 
 * **Parameters:**
   * **path** (*Path*) – Path to the file to lock.  A `.lock` sibling file is used.
-  * **timeout** ([*float*](https://docs.python.org/3/library/functions.html#float)) – Maximum seconds to wait for the lock.  Defaults to 5.
+  * **timeout** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Maximum seconds to wait for the lock.  Defaults to 5.
 * **Yields:**
   *None* – Control while the lock is held.
 * **Raises:**

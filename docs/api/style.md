@@ -20,56 +20,56 @@ can extend other sheets via `extends`, enabling inheritance chains.
 
 ### *class* eikon.style._sheet.StyleSheet(\*, name, font_family=None, font_size=None, line_width=None, palette=None, figure_size=None, rc_overrides=<factory>, extends=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Composable style definition for figures.
 
 <a id="eikon.style._sheet.StyleSheet.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Identifier for this style (e.g. `"publication"`).
 
 <a id="eikon.style._sheet.StyleSheet.font_family"></a>
 
-#### font_family *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### font_family *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Font family name.  `None` means “inherit from parent”.
 
 <a id="eikon.style._sheet.StyleSheet.font_size"></a>
 
-#### font_size *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### font_size *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Base font size in points.
 
 <a id="eikon.style._sheet.StyleSheet.line_width"></a>
 
-#### line_width *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### line_width *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Default line width in points.
 
 <a id="eikon.style._sheet.StyleSheet.palette"></a>
 
-#### palette *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...] | [None](https://docs.python.org/3/library/constants.html#None)*
+#### palette *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...] | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Ordered colour palette (hex strings or named colours).
 
 <a id="eikon.style._sheet.StyleSheet.figure_size"></a>
 
-#### figure_size *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[float](https://docs.python.org/3/library/functions.html#float), [float](https://docs.python.org/3/library/functions.html#float)] | [None](https://docs.python.org/3/library/constants.html#None)*
+#### figure_size *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[float](https://docs.python.org/3/builtins/functions.html#float), [float](https://docs.python.org/3/builtins/functions.html#float)] | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Default `(width, height)` in inches.
 
 <a id="eikon.style._sheet.StyleSheet.rc_overrides"></a>
 
-#### rc_overrides *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [object](https://docs.python.org/3/library/functions.html#object)]*
+#### rc_overrides *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [object](https://docs.python.org/3/builtins/functions.html#object)]*
 
 Raw matplotlib `rcParams` overrides.  Deep-merged during
 composition; leaf values win.
 
 <a id="eikon.style._sheet.StyleSheet.extends"></a>
 
-#### extends *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### extends *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 Ordered parent style names.  Resolved left-to-right, with this
 sheet’s values overlaying the merged parents.
@@ -98,8 +98,8 @@ A `StyleRef` can be:
 Resolve a `StyleRef` to a `StyleSheet`.
 
 * **Parameters:**
-  * **ref** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *Path* *|* [*dict*](https://docs.python.org/3/library/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*object*](https://docs.python.org/3/library/functions.html#object) *]*) – Style reference to resolve.
-  * **search_dirs** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[**Path* *,*  *...* *]*) – Additional directories to search for style files.
+  * **ref** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *Path* *|* [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*object*](https://docs.python.org/3/builtins/functions.html#object) *]*) – Style reference to resolve.
+  * **search_dirs** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[**Path* *,*  *...* *]*) – Additional directories to search for style files.
 * **Returns:**
   The loaded style sheet.
 * **Return type:**
@@ -133,7 +133,7 @@ Merge multiple style sheets left-to-right (rightmost wins).
 * **Return type:**
   [StyleSheet](#eikon.style._sheet.StyleSheet)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If no sheets are provided.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If no sheets are provided.
 
 <a id="eikon.style._composer.resolve_style_chain"></a>
 
@@ -142,12 +142,12 @@ Merge multiple style sheets left-to-right (rightmost wins).
 Resolve the `extends` chain of a style sheet recursively.
 
 Parents are resolved depth-first, left-to-right.  Circular references
-are detected and raise [`ValueError`](https://docs.python.org/3/library/exceptions.html#ValueError).
+are detected and raise [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError).
 
 * **Parameters:**
   * **sheet** ([*StyleSheet*](#eikon.style._sheet.StyleSheet)) – The leaf style sheet whose chain to resolve.
-  * **registry** (*Mapping* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*StyleSheet*](#eikon.style._sheet.StyleSheet) *]*) – Name-to-sheet mapping (presets + user-loaded styles).
-  * **\_seen** ([*frozenset*](https://docs.python.org/3/library/stdtypes.html#frozenset) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*  *|* *None*) – Internal parameter for cycle detection.
+  * **registry** (*Mapping* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*StyleSheet*](#eikon.style._sheet.StyleSheet) *]*) – Name-to-sheet mapping (presets + user-loaded styles).
+  * **\_seen** ([*frozenset*](https://docs.python.org/3/builtins/stdtypes.html#frozenset) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*  *|* *None*) – Internal parameter for cycle detection.
 * **Returns:**
   Fully resolved style sheet with no remaining `extends`.
 * **Return type:**
@@ -199,7 +199,7 @@ dict is merged last, allowing raw escape-hatch overrides.
 * **Returns:**
   Dictionary suitable for `matplotlib.rc_context()`.
 * **Return type:**
-  [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), Any]
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]
 
 <a id="eikon.style._rcparams.style_context"></a>
 
@@ -213,7 +213,7 @@ calls correctly restore the outer state.
 
 * **Parameters:**
   * **sheet** ([*StyleSheet*](#eikon.style._sheet.StyleSheet)) – The style sheet to apply.
-  * **debug** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – When `True`, capture modified keys on entry and assert they are
+  * **debug** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – When `True`, capture modified keys on entry and assert they are
     restored on exit — useful for detecting plot functions that mutate
     `rcParams` directly outside the context manager.
 * **Yields:**

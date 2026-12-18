@@ -16,13 +16,15 @@ Explicit extension registry and runtime bootstrap helpers.
 
 ### *class* eikon.ext._registry.ExtensionRegistry(\*, plot_types=None, hooks=None, transforms=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Container for plot types, hooks, and transforms.
 
 <a id="eikon.ext._registry.ExtensionRegistry.clone"></a>
 
 #### clone()
+
+Return a registry with the same entries, whose later changes leave this one intact.
 
 <a id="eikon.ext._registry.ExtensionRegistry.register_plot_type"></a>
 
@@ -31,6 +33,11 @@ Container for plot types, hooks, and transforms.
 <a id="eikon.ext._registry.ExtensionRegistry.get_plot_type"></a>
 
 #### get_plot_type(name)
+
+Return the plot function registered under a name.
+
+* **Raises:**
+  [**UnknownPlotTypeError**](types.md#eikon.exceptions.UnknownPlotTypeError) – If no plot type is registered under *name*.
 
 <a id="eikon.ext._registry.ExtensionRegistry.list_plot_types"></a>
 
@@ -48,9 +55,13 @@ Container for plot types, hooks, and transforms.
 
 #### fire_hook(hook, \*\*kwargs)
 
+Call each callback of a hook with the given keywords, in the order of registration.
+
 <a id="eikon.ext._registry.ExtensionRegistry.clear_hooks"></a>
 
 #### clear_hooks()
+
+Remove the callbacks of every hook and keep the hooks themselves.
 
 <a id="eikon.ext._registry.ExtensionRegistry.register_transform"></a>
 
@@ -67,6 +78,18 @@ Container for plot types, hooks, and transforms.
 <a id="eikon.ext._registry.ExtensionRegistry.apply_transforms"></a>
 
 #### apply_transforms(data, names)
+
+Pass the data through the named transforms, in the order of the names.
+
+* **Parameters:**
+  * **data** (*Any*) – Data object given to the first transform.
+  * **names** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Names of the registered transforms.
+* **Returns:**
+  Result of the last transform, or *data* itself when no name is given.
+* **Return type:**
+  Any
+* **Raises:**
+  [**RenderError**](types.md#eikon.exceptions.RenderError) – If a name is not registered.
 
 <a id="eikon.ext._registry.build_runtime_registry"></a>
 
@@ -98,7 +121,7 @@ for registration, and a lookup function used by the drawing module.
 Register a plot function under a string key.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – The plot type name (e.g. `"line"`, `"scatter"`).
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The plot type name (e.g. `"line"`, `"scatter"`).
   * **fn** ([*PlotFunction*](render.md#eikon.render._protocols.PlotFunction)) – A callable matching the `PlotFunction` protocol.
 
 <a id="eikon.ext._plot_types.get_plot_type"></a>
@@ -108,7 +131,7 @@ Register a plot function under a string key.
 Look up a registered plot function by name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – The plot type name.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The plot type name.
 * **Returns:**
   The registered plot function.
 * **Return type:**
@@ -131,7 +154,7 @@ def draw_line(ax, /, **kwargs):
 ```
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – The plot type name to register under.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The plot type name to register under.
 * **Returns:**
   The original function, unmodified.
 * **Return type:**
@@ -250,8 +273,8 @@ its plot types via `@plot_type("name")` or
 `register_plot_type(name, fn)`.
 
 * **Parameters:**
-  **group** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Entry-point group name to discover.
+  **group** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Entry-point group name to discover.
 * **Returns:**
   Number of entry points successfully loaded.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
