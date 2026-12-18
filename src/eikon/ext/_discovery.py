@@ -39,6 +39,7 @@ def discover_plugins(group: str = PLOT_TYPES_GROUP) -> int:
         try:
             ep.load()
             loaded += 1
-        except Exception:
+        # A plugin runs code of its author: one failure must not stop the discovery of the others.
+        except Exception:  # pylint: disable=broad-exception-caught
             logger.warning("Failed to load plugin %r from %s", ep.name, ep.value, exc_info=True)
     return loaded

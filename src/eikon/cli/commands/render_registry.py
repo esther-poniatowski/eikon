@@ -1,9 +1,12 @@
+"""Command ``eikon render-registry``, which renders a figure named in the registry."""
+
 from pathlib import Path
 
 import typer
 
 from eikon import load_registry
 from eikon.cli._context import session_from_context
+from eikon.cli._report import echo_rendered
 from eikon.render._pipeline import render_figure
 from eikon.spec._parse import parse_figure_file
 
@@ -34,18 +37,6 @@ def cli_render_by_name(
     figure_spec = parse_figure_file(spec_path)
     fmt_tuple = tuple(formats) if formats else ()
 
-    handle = render_figure(
-        figure_spec,
-        session=session,
-        formats=fmt_tuple,
-        show=show,
-    )
-
-    if handle.export_paths:
-        typer.echo(f"Rendered {figure_spec.name!r}:")
-        for fmt_name, path in sorted(handle.export_paths.items()):
-            typer.echo(f"  {fmt_name}: {path}")
-    else:
-        typer.echo(f"Rendered {figure_spec.name!r} (no export formats specified).")
-
+    handle = render_figure(figure_spec, session=session, formats=fmt_tuple, show=show)
+    echo_rendered(figure_spec.name, handle)
     handle.close()

@@ -73,15 +73,12 @@ def validate_layout(
         return errors
 
     # 3 & 4. Overlap detection via cell occupancy grid
-    _check_overlaps(placements, layout)
+    _check_overlaps(placements)
 
     return errors
 
 
-def _check_overlaps(
-    placements: tuple[PanelPlacement, ...],
-    layout: LayoutSpec,
-) -> None:
+def _check_overlaps(placements: tuple[PanelPlacement, ...]) -> None:
     """Raise :class:`PanelOverlapError` if any panels share cells."""
     # Track which panel occupies each cell
     occupied: dict[tuple[int, int], str] = {}

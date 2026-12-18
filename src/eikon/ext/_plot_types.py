@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TypeVar
 
-from eikon.exceptions import UnknownPlotTypeError
+
 from eikon.ext._registry import get_default_registry
 
 _F = TypeVar("_F", bound=Callable[..., None])

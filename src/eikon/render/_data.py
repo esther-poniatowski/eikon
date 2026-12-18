@@ -62,12 +62,21 @@ def resolve_data_binding(
 
 
 def _load_table(path: Path) -> Any:
+    """Read a delimited text file, as a pandas ``DataFrame`` or as rows when pandas is absent.
+
+    Raises
+    ------
+    RenderError
+        If the suffix is not ``.csv``, ``.tsv`` or ``.txt``.
+    """
     suffix = path.suffix.lower()
 
     if suffix in {".csv", ".tsv", ".txt"}:
         delimiter = "\t" if suffix == ".tsv" else ","
         try:
-            import pandas as pd  # type: ignore[import-untyped]
+            # Optional dependency, replaced by the CSV reader of the standard library when absent.
+            # pylint: disable-next=import-outside-toplevel
+            import pandas as pd  # type: ignore[import-untyped, unused-ignore]
 
             return pd.read_csv(path, sep=delimiter)
         except ImportError:
@@ -77,12 +86,20 @@ def _load_table(path: Path) -> Any:
 
 
 def _read_csv_fallback(path: Path, delimiter: str) -> list[dict[str, Any]]:
+    """Read a delimited text file as one dictionary per row, keyed by the names of the header."""
     with path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter=delimiter)
         return [dict(row) for row in reader]
 
 
 def _extract_column(data: Any, column: str) -> Any:
+    """Return one column of a table, given as a list of rows or as an object indexed by column.
+
+    Raises
+    ------
+    RenderError
+        If the object does not hold the column, or cannot be indexed.
+    """
     # list of dicts (check before __getitem__ since lists have __getitem__)
     if isinstance(data, list) and data and isinstance(data[0], dict):
         return [row.get(column) for row in data]

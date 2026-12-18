@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+import matplotlib.pyplot as plt
+
 __all__ = ["FigureHandle"]
 
 
@@ -30,8 +32,6 @@ class FigureHandle:
 
     def show(self) -> None:
         """Display the figure interactively via ``plt.show()``."""
-        import matplotlib.pyplot as plt
-
         plt.show()
 
     def path(self, fmt: str) -> Path | None:
@@ -89,6 +89,4 @@ class FigureHandle:
         """Close the matplotlib Figure to free memory."""
         if self.figure is None:
             return
-        import matplotlib.pyplot as plt
-
         plt.close(self.figure)

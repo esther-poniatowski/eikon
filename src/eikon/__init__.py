@@ -31,6 +31,7 @@ PackageNotFoundError
 """
 
 import platform
+import warnings
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
@@ -57,6 +58,7 @@ from eikon.spec import (  # noqa: E402
     PanelSpec,
     SharedLegendConfig,
     TitleConfig,
+    parse_figure_file,
     parse_figure_spec,
 )
 from eikon.style import StyleSheet, load_style, style_context  # noqa: E402
@@ -71,6 +73,8 @@ __all__ = [
     "ResolvedPaths",
     "load_config",
     "resolve_paths",
+    # The package and its subpackage `spec` publish the same names.
+    # pylint: disable=duplicate-code
     # Specifications
     "DataBinding",
     "FigureSpec",
@@ -81,6 +85,7 @@ __all__ = [
     "SharedLegendConfig",
     "TitleConfig",
     "parse_figure_spec",
+    # pylint: enable=duplicate-code
     # Style
     "StyleSheet",
     "load_style",
@@ -168,13 +173,12 @@ def render(
         sess = ProjectSession.from_config(strict=strict)
 
     if isinstance(name_or_spec, str):
-        from eikon.spec import parse_figure_file
-
         spec_entry = None
         try:
             reg = load_registry(config=sess.config, resolved_paths=sess.paths)
             spec_entry = reg.get(name_or_spec)
-        except Exception:
+        # An unreadable registry leaves the name to the specs directory, as an absent figure does.
+        except Exception:  # pylint: disable=broad-exception-caught
             spec_entry = None
 
         spec_path = Path(name_or_spec)
@@ -184,8 +188,6 @@ def render(
                 spec_path = sess.paths.project_root / spec_path
         else:
             if not spec_entry:
-                import warnings
-
                 warnings.warn(
                     f"Figure '{name_or_spec}' not found in registry; falling back to specs_dir.",
                     UserWarning,

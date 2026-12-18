@@ -10,6 +10,7 @@ PNG metadata uses matplotlib's built-in text chunk support.
 
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 
 __all__ = ["inject_pdf_metadata", "inject_png_metadata"]
@@ -33,10 +34,10 @@ def inject_pdf_metadata(path: Path, metadata: dict[str, str]) -> None:
         return
 
     try:
+        # Optional dependency.
+        # pylint: disable-next=import-outside-toplevel
         from pypdf import PdfReader, PdfWriter  # type: ignore[import-not-found]
     except ImportError:
-        import warnings
-
         warnings.warn(
             "pypdf is required for post-hoc PDF metadata injection. "
             "Install it with: pip install pypdf",
@@ -75,8 +76,9 @@ def inject_png_metadata(path: Path, metadata: dict[str, str]) -> None:
         return
 
     try:
-        from PIL import Image
-        from PIL.PngImagePlugin import PngInfo
+        # Optional dependency.
+        from PIL import Image  # pylint: disable=import-outside-toplevel
+        from PIL.PngImagePlugin import PngInfo  # pylint: disable=import-outside-toplevel
     except ImportError:
         return
 

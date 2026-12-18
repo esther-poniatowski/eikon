@@ -6,5 +6,5 @@ decorator fires on import) but the actual seaborn import is deferred
 to first invocation.
 """
 
-import eikon.contrib._matplotlib as _matplotlib  # noqa: F401
-import eikon.contrib._seaborn as _seaborn  # noqa: F401
+# The import itself registers the plot types.
+from eikon.contrib import _matplotlib, _seaborn  # noqa: F401  # pylint: disable=unused-import

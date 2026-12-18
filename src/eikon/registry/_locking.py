@@ -69,7 +69,7 @@ def registry_lock(
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
             break
-        except OSError:
+        except OSError as exc:
             if time.monotonic() >= deadline:
                 fd.close()
                 msg = (
@@ -77,7 +77,7 @@ def registry_lock(
                     f"within {timeout}s.  Another process may be writing "
                     f"the registry manifest."
                 )
-                raise RegistryError(msg)
+                raise RegistryError(msg) from exc
             time.sleep(_POLL_INTERVAL)
 
     try:

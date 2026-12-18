@@ -15,6 +15,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import matplotlib as mpl
+import matplotlib.style as mpl_style
 import yaml
 
 from eikon.exceptions import StyleError, StyleNotFoundError
@@ -132,8 +134,6 @@ def _from_yaml_file(path: Path) -> StyleSheet:
 
 def _from_mplstyle_file(path: Path) -> StyleSheet:
     """Wrap a .mplstyle file as a StyleSheet with rc_overrides."""
-    import matplotlib.style as mpl_style
-
     try:
         rc: dict[str, Any] = dict(mpl_style.library[path.stem])
     except KeyError:
@@ -148,8 +148,6 @@ def _from_mplstyle_file(path: Path) -> StyleSheet:
 
 def _parse_mplstyle(path: Path) -> dict[str, Any]:
     """Parse a .mplstyle file into a dict of rcParams."""
-    import matplotlib as mpl
-
     params: dict[str, Any] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -175,8 +173,6 @@ def _parse_mplstyle(path: Path) -> dict[str, Any]:
 
 def _from_matplotlib_style(name: str) -> StyleSheet:
     """Wrap a matplotlib built-in style as a StyleSheet."""
-    import matplotlib.style as mpl_style
-
     if name not in mpl_style.library:
         raise StyleNotFoundError(name)
 

@@ -125,6 +125,7 @@ def _build_config(raw: dict[str, Any]) -> ProjectConfig:
 
 
 def _build_paths(raw: dict[str, Any]) -> PathsConfig:
+    """Construct a :class:`PathsConfig` from the ``paths`` section, with each folder as a path."""
     kwargs: dict[str, Any] = {}
     for key in ("output_dir", "styles_dir", "specs_dir", "data_dir"):
         if key in raw:
@@ -133,6 +134,7 @@ def _build_paths(raw: dict[str, Any]) -> PathsConfig:
 
 
 def _build_export(raw: dict[str, Any]) -> ExportDefaults:
+    """Construct an :class:`ExportDefaults` from the ``export`` section, each value converted."""
     kwargs: dict[str, Any] = {}
     if "formats" in raw:
         kwargs["formats"] = tuple(ExportFormat.from_string(str(f)) for f in raw["formats"])
@@ -150,6 +152,7 @@ def _build_export(raw: dict[str, Any]) -> ExportDefaults:
 
 
 def _build_style(raw: dict[str, Any]) -> StyleDefaults:
+    """Construct a :class:`StyleDefaults` from the ``style`` section, each value converted."""
     kwargs: dict[str, Any] = {}
     if "base_style" in raw:
         kwargs["base_style"] = str(raw["base_style"])

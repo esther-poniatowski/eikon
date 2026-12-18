@@ -16,9 +16,11 @@ __all__: list[str] = []
 def _lazy_import_seaborn() -> Any:
     """Import seaborn, raising ImportError with a helpful message."""
     try:
+        # Optional dependency.
+        # pylint: disable-next=import-outside-toplevel
         import seaborn as sns  # type: ignore[import-untyped]
     except ImportError:
-        msg = "seaborn is required for sns.* plot types. " "Install it with: pip install seaborn"
+        msg = "seaborn is required for sns.* plot types. Install it with: pip install seaborn"
         raise ImportError(msg) from None
     return sns
 

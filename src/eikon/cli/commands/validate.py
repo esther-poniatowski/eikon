@@ -1,7 +1,11 @@
+"""Command ``eikon validate``, which checks a configuration file or a spec file."""
+
 from pathlib import Path
 
 import typer
 import yaml
+from rich.console import Console
+from rich.panel import Panel
 
 from eikon.cli._context import USAGE_ERROR
 from eikon.config._defaults import CONFIG_FILENAME
@@ -47,9 +51,6 @@ def cli_validate(
         kind = "Figure specification"
 
     if errors:
-        from rich.console import Console
-        from rich.panel import Panel
-
         console = Console(stderr=True)
         body = "\n".join(f"[red]\u2717[/red] {e}" for e in errors)
         console.print(Panel(body, title=f"{kind} validation failed", border_style="red"))

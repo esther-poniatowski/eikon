@@ -1,8 +1,11 @@
+"""Command ``eikon render``, which renders the figure of one spec file."""
+
 from pathlib import Path
 
 import typer
 
 from eikon.cli._context import USAGE_ERROR, session_from_context
+from eikon.cli._report import echo_rendered
 from eikon.render._pipeline import render_figure
 from eikon.spec._parse import parse_figure_file
 
@@ -31,21 +34,10 @@ def cli_render(
 
     session = session_from_context(ctx)
     try:
-        handle = render_figure(
-            figure_spec,
-            session=session,
-            formats=fmt_tuple,
-            show=show,
-        )
+        handle = render_figure(figure_spec, session=session, formats=fmt_tuple, show=show)
     except Exception as exc:  # pragma: no cover - CLI surface
         typer.echo(f"Render failed: {exc}", err=True)
         raise typer.Exit(code=1)
 
-    if handle.export_paths:
-        typer.echo(f"Rendered {figure_spec.name!r}:")
-        for fmt_name, path in sorted(handle.export_paths.items()):
-            typer.echo(f"  {fmt_name}: {path}")
-    else:
-        typer.echo(f"Rendered {figure_spec.name!r} (no export formats specified).")
-
+    echo_rendered(figure_spec.name, handle)
     handle.close()

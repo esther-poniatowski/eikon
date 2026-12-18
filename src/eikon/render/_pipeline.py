@@ -11,18 +11,21 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from eikon._types import StyleRef
 from eikon.config._resolver import ResolvedPaths
 from eikon.config._schema import ProjectConfig
 from eikon.config._session import ProjectSession
 from eikon.exceptions import RenderError
+from eikon.export._batch import batch_export
 from eikon.ext._registry import ExtensionRegistry, build_runtime_registry
-from eikon.ext._hooks import HookName, fire_hook
+from eikon.ext._hooks import HookName
 from eikon.layout._builder import BuiltLayout, build_layout
 from eikon.layout._constraints import validate_layout_strict
 from eikon.layout._grid import LayoutSpec
 from eikon.layout._placement import resolve_placements
 from eikon.render._drawing import draw_panel
 from eikon.render._handle import FigureHandle
+from eikon.render._margin_labels import draw_margin_labels
 from eikon.spec._figure import FigureSpec, SharedLegendConfig
 from eikon.spec._panel import PanelSpec
 from eikon.style._composer import resolve_style_chain
@@ -60,14 +63,14 @@ class ResolvedLayout:
 
 def stage_resolve_style(
     *,
-    style_ref: str | None,
+    style_ref: StyleRef | None,
     base_style: str,
     styles_dir: Path,
 ) -> ResolvedStyle:
     """Resolve a style reference to a :class:`StyleSheet`."""
     ref = style_ref or base_style
 
-    if ref is None or ref == "" or ref == "default":
+    if not ref or ref == "default":
         return ResolvedStyle(sheet=StyleSheet(name="default"))
 
     search_dirs = (styles_dir,)
@@ -155,8 +158,6 @@ def stage_post_process(
                 ax.tick_params(left=False)
 
     if spec.margin_labels:
-        from eikon.render._margin_labels import draw_margin_labels
-
         draw_margin_labels(fig, built, spec.margin_labels)
 
     if spec.shared_legend is not None:
@@ -173,8 +174,6 @@ def stage_export(
     extensions: ExtensionRegistry | None = None,
 ) -> dict[str, Path]:
     """Run the export pipeline for the rendered figure."""
-    from eikon.export._batch import batch_export
-
     return batch_export(
         figure=figure,
         name=spec.name,
@@ -200,7 +199,8 @@ def render_figure(
     resolved_paths: ResolvedPaths | None = None,
     formats: tuple[str, ...] = (),
     show: bool = False,
-    overrides: dict[str, Any] | None = None,
+    # Public parameter that no stage reads.
+    overrides: dict[str, Any] | None = None,  # pylint: disable=unused-argument
     extensions: ExtensionRegistry | None = None,
 ) -> FigureHandle:
     """Render a figure from its specification — the main pipeline entry point.
@@ -339,7 +339,8 @@ def _build_style_registry(
                 try:
                     user_sheet = load_style(path)
                     registry[user_sheet.name] = user_sheet
-                except Exception:  # noqa: BLE001
+                # A malformed file of the folder concerns only the figures that name its style.
+                except Exception:  # noqa: BLE001  # pylint: disable=broad-exception-caught
                     continue
     return registry
 

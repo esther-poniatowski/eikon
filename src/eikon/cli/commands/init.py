@@ -1,3 +1,5 @@
+"""Command ``eikon init``, which creates the folders and the example files of a project."""
+
 from pathlib import Path
 
 import typer

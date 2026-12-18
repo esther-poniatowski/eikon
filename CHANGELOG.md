@@ -18,6 +18,7 @@ The command line follows the [command-line conventions](https://github.com/esthe
 
 ### Changed
 
+- `eikon registry --help` describes each subcommand.
 - The configuration file `eikon.yaml` is renamed `eikon.yml`. Eikon no longer reads `eikon.yaml`: rename the file in each project.
 - The global option `--project-root` is renamed `--root`. `--project-root` is no longer accepted.
 - The environment variable `EIKON_PROJECT_ROOT` is renamed `EIKON_ROOT`. `EIKON_PROJECT_ROOT` is no longer read.
@@ -30,6 +31,7 @@ The command line follows the [command-line conventions](https://github.com/esthe
 
 ### Fixed
 
+- `merge_spec_override()` merges a partial `layout` or `export` section into a specification that leaves optional fields unset, instead of raising `TypeError`.
 - `import eikon.cli` and `python -m eikon` no longer fail on a circular import: the commands build their project session in `eikon.cli._context`.
 
 ## [0.1.0] - 2026-02-11

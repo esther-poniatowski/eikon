@@ -11,6 +11,8 @@ from eikon.spec._override import merge_spec_override
 from eikon.spec._panel import PanelSpec
 from eikon.spec._parse import parse_figure_file, parse_figure_spec, parse_layout_spec
 
+# The subpackage and the package `eikon` publish the same names.
+# pylint: disable=duplicate-code
 __all__ = [
     "DataBinding",
     "FigureSpec",
@@ -25,3 +27,4 @@ __all__ = [
     "parse_figure_spec",
     "parse_layout_spec",
 ]
+# pylint: enable=duplicate-code

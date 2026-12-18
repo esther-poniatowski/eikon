@@ -1,3 +1,5 @@
+"""Commands ``eikon registry``, which list, add, remove and show the registered figures."""
+
 import json
 from pathlib import Path
 
@@ -12,6 +14,7 @@ app = typer.Typer(add_completion=False, help="Manage the figure registry")
 
 
 def _load_reg(ctx: typer.Context) -> Registry:
+    """Load the registry of the project that the global options select."""
     session = session_from_context(ctx)
     return load_registry(config=session.config, resolved_paths=session.paths)
 
@@ -38,6 +41,7 @@ def registry_list(
     group: str = typer.Option("", "--group", "-g", help="Filter by group."),
     match_all: bool = typer.Option(False, "--match-all", help="Require all tags to match."),
 ) -> None:
+    """List the registered figures, with the group and the tags of each."""
     reg = _load_reg(ctx)
 
     if tags or group:
@@ -77,6 +81,7 @@ def registry_add(
         ),
     ),
 ) -> None:
+    """Register a figure, or update its entry."""
     session = session_from_context(ctx)
     reg = load_registry(config=session.config, resolved_paths=session.paths)
 
@@ -101,6 +106,7 @@ def registry_remove(
     ctx: typer.Context,
     name: str = typer.Argument(..., help="Figure name to remove."),
 ) -> None:
+    """Remove a figure from the registry."""
     reg = _load_reg(ctx)
 
     try:
@@ -118,6 +124,7 @@ def registry_show(
     ctx: typer.Context,
     name: str = typer.Argument(..., help="Figure name to show."),
 ) -> None:
+    """Show the registry entry of a figure as JSON."""
     reg = _load_reg(ctx)
 
     try:

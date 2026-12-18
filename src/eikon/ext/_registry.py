@@ -6,6 +6,7 @@ from collections.abc import Callable
 from typing import Any
 
 from eikon.exceptions import RenderError, UnknownPlotTypeError
+from eikon.ext._discovery import discover_plugins
 
 __all__ = [
     "ExtensionRegistry",
@@ -29,6 +30,7 @@ class ExtensionRegistry:
         self.transforms = dict(transforms or {})
 
     def clone(self) -> "ExtensionRegistry":
+        """Return a registry with the same entries, whose later changes leave this one intact."""
         return ExtensionRegistry(
             plot_types=self.plot_types,
             hooks=self.hooks,
@@ -39,6 +41,13 @@ class ExtensionRegistry:
         self.plot_types[name] = fn
 
     def get_plot_type(self, name: str) -> Callable[..., None]:
+        """Return the plot function registered under a name.
+
+        Raises
+        ------
+        UnknownPlotTypeError
+            If no plot type is registered under *name*.
+        """
         fn = self.plot_types.get(name)
         if fn is None:
             raise UnknownPlotTypeError(name, list(self.plot_types.keys()))
@@ -54,10 +63,12 @@ class ExtensionRegistry:
         self.hooks.setdefault(hook, []).append(fn)
 
     def fire_hook(self, hook: Any, **kwargs: Any) -> None:
+        """Call each callback of a hook with the given keywords, in the order of registration."""
         for fn in self.hooks.get(hook, []):
             fn(**kwargs)
 
     def clear_hooks(self) -> None:
+        """Remove the callbacks of every hook and keep the hooks themselves."""
         for hook in list(self.hooks):
             self.hooks[hook] = []
 
@@ -71,6 +82,25 @@ class ExtensionRegistry:
         self.transforms.clear()
 
     def apply_transforms(self, data: Any, names: tuple[str, ...]) -> Any:
+        """Pass the data through the named transforms, in the order of the names.
+
+        Parameters
+        ----------
+        data : Any
+            Data object given to the first transform.
+        names : tuple[str, ...]
+            Names of the registered transforms.
+
+        Returns
+        -------
+        Any
+            Result of the last transform, or *data* itself when no name is given.
+
+        Raises
+        ------
+        RenderError
+            If a name is not registered.
+        """
         result = data
         for name in names:
             fn = self.transforms.get(name)
@@ -96,11 +126,13 @@ def build_runtime_registry() -> ExtensionRegistry:
 
 
 def _bootstrap_default_registry() -> None:
-    global _BOOTSTRAPPED
+    """Register the built-in plot types and the plugins, once in the life of the process."""
+    global _BOOTSTRAPPED  # pylint: disable=global-statement  # One flag for the process.
     if _BOOTSTRAPPED:
         return
+    # The import registers the plot types, and `eikon.contrib` itself imports this module.
+    # pylint: disable-next=import-outside-toplevel,unused-import,cyclic-import
     import eikon.contrib  # noqa: F401
-    from eikon.ext._discovery import discover_plugins
 
     discover_plugins()
     _BOOTSTRAPPED = True

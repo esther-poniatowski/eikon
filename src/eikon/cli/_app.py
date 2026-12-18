@@ -1,5 +1,7 @@
 """Top-level Typer app wiring subcommands together."""
 
+from pathlib import Path
+
 import typer
 
 from eikon import __version__
@@ -34,8 +36,6 @@ def main_callback(
     ),
 ) -> None:
     """Root command for the package CLI."""
-    from pathlib import Path
-
     if version:
         typer.echo(__version__)
         raise typer.Exit()

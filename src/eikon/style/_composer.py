@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+from eikon.exceptions import StyleNotFoundError
 from eikon.style._sheet import StyleSheet
 
 __all__ = ["compose_styles", "resolve_style_chain"]
@@ -85,8 +86,6 @@ def resolve_style_chain(
     for parent_name in sheet.extends:
         parent = registry.get(parent_name)
         if parent is None:
-            from eikon.exceptions import StyleNotFoundError
-
             raise StyleNotFoundError(parent_name)
         resolved_parents.append(resolve_style_chain(parent, registry, _seen=seen))
 

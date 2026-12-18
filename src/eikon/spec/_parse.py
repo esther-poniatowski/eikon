@@ -11,7 +11,8 @@ import yaml
 
 from eikon.config._validation import validate_figure_spec
 from eikon.exceptions import ConfigError, SpecValidationError
-from eikon.export._config import ExportSpec, parse_collision_mode
+from eikon.export._batch import parse_export_spec
+from eikon.export._config import ExportSpec
 from eikon.layout._grid import LayoutSpec
 from eikon.spec._data import DataBinding
 from eikon.spec._figure import FigureSpec, SharedLegendConfig, TitleConfig
@@ -260,23 +261,8 @@ def _build_shared_legend_config(raw: dict[str, Any]) -> SharedLegendConfig:
 
 
 def _build_export_spec(raw: dict[str, Any]) -> ExportSpec:
-    """Construct an :class:`ExportSpec` from a raw dictionary."""
-    kwargs: dict[str, Any] = {}
-    if "formats" in raw:
-        kwargs["formats"] = tuple(str(f) for f in raw["formats"])
-    if "dpi" in raw:
-        kwargs["dpi"] = int(raw["dpi"])
-    if "transparent" in raw:
-        kwargs["transparent"] = bool(raw["transparent"])
-    if "filename_template" in raw:
-        kwargs["filename_template"] = str(raw["filename_template"])
-    if "subdirectory" in raw:
-        kwargs["subdirectory"] = str(raw["subdirectory"])
-    if "collision" in raw:
-        kwargs["collision"] = parse_collision_mode(str(raw["collision"]))
-    if "metadata" in raw:
-        kwargs["metadata"] = dict(raw["metadata"])
-    return ExportSpec(**kwargs)
+    """Construct an :class:`ExportSpec` from a raw dictionary, empty when no field is set."""
+    return parse_export_spec(raw) or ExportSpec()
 
 
 def parse_layout_spec(raw: dict[str, Any]) -> LayoutSpec:

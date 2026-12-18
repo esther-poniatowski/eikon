@@ -38,7 +38,7 @@ class ExportFormat(Enum):
 type Tag = str
 """A tag is a simple string label for organizing figures."""
 
-type DPI = int | float
+type DPI = int | float  # pylint: disable=invalid-name  # Acronym, public name.
 """Normalized DPI value for export resolution."""
 
 type StyleRef = str | Path | dict[str, object]

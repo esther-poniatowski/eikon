@@ -1,3 +1,5 @@
+"""Commands of the ``eikon`` command line, one module for each."""
+
 from __future__ import annotations
 
 from eikon.cli.commands import (

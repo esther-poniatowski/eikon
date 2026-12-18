@@ -7,6 +7,7 @@ application.
 
 from __future__ import annotations
 
+import warnings
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
 
@@ -94,8 +95,6 @@ def style_context(
         for key, original in snapshot.items():
             current = mpl.rcParams[key]
             if current != original:
-                import warnings
-
                 warnings.warn(
                     f"rcParams[{key!r}] was not restored after "
                     f"style_context: expected {original!r}, got {current!r}",

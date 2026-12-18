@@ -1,3 +1,5 @@
+"""Command ``eikon batch``, which renders the figures of several spec files."""
+
 from pathlib import Path
 
 import typer
@@ -49,15 +51,16 @@ def cli_batch(
             continue
         try:
             fs = parse_figure_file(sp)
-        except Exception as exc:
+        # Any failure of one spec leaves the other figures to render.
+        except Exception as exc:  # pylint: disable=broad-exception-caught
             console.print(f"[yellow]Skipping {sp.name}: {exc}[/yellow]")
             continue
         if tags:
             spec_tags = set(fs.tags)
             tag_set = set(tags)
-            if match_all and not (tag_set <= spec_tags):
+            if match_all and not tag_set.issubset(spec_tags):
                 continue
-            if not match_all and not (tag_set & spec_tags):
+            if not match_all and tag_set.isdisjoint(spec_tags):
                 continue
         if group and fs.group != group:
             continue
@@ -85,7 +88,8 @@ def cli_batch(
                     all_paths[fs.name] = dict(handle.export_paths)
                 handle.close()
                 rendered += 1
-            except Exception as exc:
+            # The option --continue-on-error covers any failure, those of user plot types included.
+            except Exception as exc:  # pylint: disable=broad-exception-caught
                 failed += 1
                 console.print(f"[red]Failed {fs.name!r}: {exc}[/red]")
                 if not continue_on_error:
