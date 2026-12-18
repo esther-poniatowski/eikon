@@ -3,6 +3,7 @@
 from eikon.export._config import ExportSpec
 from eikon.layout._grid import LayoutSpec
 from eikon.spec._figure import FigureSpec
+from eikon.spec._margin_labels import MarginLabelSpec
 from eikon.spec._override import merge_spec_override
 from eikon.spec._panel import PanelSpec
 
@@ -65,3 +66,17 @@ class TestMergeSpecOverride:
         base = FigureSpec(name="fig", title="Original")
         merge_spec_override(base, {"title": "Changed"})
         assert base.title == "Original"
+
+    def test_override_margin_labels_from_dicts(self):
+        base = FigureSpec(name="fig", margin_labels={"left": MarginLabelSpec(labels=("r",))})
+        merged = merge_spec_override(base, {"margin_labels": {"top": {"labels": ["a", "b"]}}})
+        assert merged.margin_labels["left"] == MarginLabelSpec(labels=("r",))
+        assert merged.margin_labels["top"] == MarginLabelSpec(labels=("a", "b"))
+
+    def test_override_absent_margin_labels(self):
+        top = MarginLabelSpec(labels=("a",))
+        merged = merge_spec_override(
+            FigureSpec(name="fig"),
+            {"margin_labels": {"top": top, "left": {"labels": ["r"]}}},
+        )
+        assert merged.margin_labels == {"top": top, "left": MarginLabelSpec(labels=("r",))}
