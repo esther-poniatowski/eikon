@@ -501,6 +501,28 @@ Override and merge logic for figure specifications.
 Provides utilities to apply partial overrides to `FigureSpec`
 instances, producing new immutable specs with the overrides applied.
 
+<a id="eikon.spec._override.merge_call_overrides"></a>
+
+### eikon.spec._override.merge_call_overrides(base, overrides)
+
+Apply the overrides of one render call to a figure specification.
+
+A key names a field of `FigureSpec`, merged as
+[`merge_spec_override()`](#eikon.spec._override.merge_spec_override) does, or a setting of `ExportSpec`
+other than the formats: `{"dpi": 600}` stands for
+`{"export": {"dpi": 600}}` and takes precedence over it.
+
+* **Parameters:**
+  * **base** ([*FigureSpec*](#eikon.spec._figure.FigureSpec)) – The specification to render.
+  * **overrides** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – Overrides of the call.
+* **Returns:**
+  A new specification with the overrides applied, or *base* without
+  any override.
+* **Return type:**
+  [FigureSpec](#eikon.spec._figure.FigureSpec)
+* **Raises:**
+  [**SpecError**](types.md#eikon.exceptions.SpecError) – If a key names neither a field nor an export setting.
+
 <a id="eikon.spec._override.merge_spec_override"></a>
 
 ### eikon.spec._override.merge_spec_override(base, override)
@@ -508,9 +530,9 @@ instances, producing new immutable specs with the overrides applied.
 Apply a dictionary of overrides to a figure specification.
 
 Only fields present in *override* are changed.  Nested dictionaries
-(`layout`, `export`, `metadata`) are shallow-merged rather than
-replaced outright; typed dataclass fields are re-parsed from raw
-dicts when provided.
+(`layout`, `export`, `metadata`, `margin_labels`) are
+shallow-merged rather than replaced outright; typed dataclass fields
+are re-parsed from raw dicts when provided.
 
 * **Parameters:**
   * **base** ([*FigureSpec*](#eikon.spec._figure.FigureSpec)) – The base specification.

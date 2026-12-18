@@ -113,12 +113,17 @@ See [Extensions](extensions.md) for details on the hook system.
 
 ## Overrides
 
-Pass runtime overrides to the pipeline:
+Pass `overrides` to change the specification for one call:
 
 ```python
-handle = eikon.render("my-figure", overrides={"dpi": 600})
+handle = eikon.render("my-figure", formats=("png",), overrides={"dpi": 600, "title": "Draft"})
 ```
 
-Overrides are forwarded through the render context and can influence export settings.
+Each key names one of the following:
+
+- A field of the [specification](specifications.md), such as `title`, `style` or `layout`. A partial `layout`, `export`, `metadata` or `margin_labels` section is merged into the section of the specification.
+- An export setting: `dpi`, `transparent`, `filename_template`, `subdirectory` or `collision`. `{"dpi": 600}` stands for `{"export": {"dpi": 600}}`.
+
+The overrides apply before the first stage, so `handle.spec` and the hooks hold the changed specification. An unknown key raises `RenderError`. The argument `formats` decides the exported formats, so `formats` is not a key.
 
 See [the generated render API](../api/render.md#module-eikon.render._pipeline) for the complete API reference.

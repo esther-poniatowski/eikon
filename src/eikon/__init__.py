@@ -148,7 +148,8 @@ def render(
     formats : tuple[str, ...]
         Export format names (e.g. ``("pdf", "svg")``).
     overrides : dict[str, object], optional
-        Per-call overrides forwarded to the pipeline.
+        Changes applied to the specification for this call, as
+        :func:`render_figure` documents them, such as ``{"dpi": 600}``.
     show : bool
         Whether to display the figure interactively.
     strict : bool

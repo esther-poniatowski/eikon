@@ -32,7 +32,8 @@ file path via the project config’s specs directory).
   * **session** ([*ProjectSession*](config.md#eikon.config._session.ProjectSession) *,* *optional*) – A pre-built session.  Takes precedence over *config* and
     *resolved_paths* when provided.
   * **formats** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Export format names (e.g. `("pdf", "svg")`).
-  * **overrides** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*object*](https://docs.python.org/3/builtins/functions.html#object) *]* *,* *optional*) – Per-call overrides forwarded to the pipeline.
+  * **overrides** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*object*](https://docs.python.org/3/builtins/functions.html#object) *]* *,* *optional*) – Changes applied to the specification for this call, as
+    `render_figure()` documents them, such as `{"dpi": 600}`.
   * **show** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to display the figure interactively.
   * **strict** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – If `True` (default), let config/path errors propagate.
     If `False`, fall back to built-in defaults.

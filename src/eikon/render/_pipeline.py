@@ -27,6 +27,7 @@ from eikon.render._drawing import draw_panel
 from eikon.render._handle import FigureHandle
 from eikon.render._margin_labels import draw_margin_labels
 from eikon.spec._figure import FigureSpec, SharedLegendConfig
+from eikon.spec._override import merge_call_overrides
 from eikon.spec._panel import PanelSpec
 from eikon.style._composer import resolve_style_chain
 from eikon.style._loader import load_style
@@ -199,8 +200,7 @@ def render_figure(
     resolved_paths: ResolvedPaths | None = None,
     formats: tuple[str, ...] = (),
     show: bool = False,
-    # Public parameter that no stage reads.
-    overrides: dict[str, Any] | None = None,  # pylint: disable=unused-argument
+    overrides: dict[str, Any] | None = None,
     extensions: ExtensionRegistry | None = None,
 ) -> FigureHandle:
     """Render a figure from its specification — the main pipeline entry point.
@@ -221,17 +221,21 @@ def render_figure(
     show : bool
         Whether to display the figure interactively after rendering.
     overrides : dict[str, Any], optional
-        Per-call keyword overrides forwarded to the pipeline.
+        Changes applied to *spec* for this call, before the first stage.
+        A key names a field of :class:`FigureSpec`, or a setting of
+        :class:`~eikon.export.ExportSpec` other than ``formats``, such as
+        ``{"dpi": 600}``.
 
     Returns
     -------
     FigureHandle
-        A handle to the rendered figure.
+        A handle to the rendered figure, whose ``spec`` holds the overrides.
 
     Raises
     ------
     RenderError
-        If any stage of the pipeline fails.
+        If an override is unknown or invalid, or if any stage of the
+        pipeline fails.
     """
     runtime_extensions = extensions or build_runtime_registry()
 
@@ -248,6 +252,8 @@ def render_figure(
     paths = sess.paths
 
     try:
+        spec = merge_call_overrides(spec, overrides or {})
+
         # Stage 1: Style resolution
         resolved_style = stage_resolve_style(
             style_ref=spec.style,

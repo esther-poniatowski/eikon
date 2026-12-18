@@ -6,9 +6,11 @@ import matplotlib
 import matplotlib.pyplot as plt
 import pytest
 
+import eikon
 from eikon.config._defaults import DEFAULT_CONFIG
 from eikon.config._resolver import resolve_paths
 from eikon.exceptions import RenderError
+from eikon.export._config import ExportSpec
 from eikon.ext._hooks import HookName, clear_hooks, register_hook
 from eikon.ext._plot_types import _clear_registry, register_plot_type
 from eikon.layout._grid import LayoutSpec
@@ -274,3 +276,57 @@ class TestRenderFigure:
         handle = render_figure(spec, config=DEFAULT_CONFIG, resolved_paths=paths)
         assert "A" in handle.axes
         assert "B" in handle.axes
+
+
+class TestOverrides:
+    """The overrides of one call change the rendered specification."""
+
+    @staticmethod
+    def _render(spec: FigureSpec, tmp_path: Path, **kwargs: object) -> FigureHandle:
+        register_plot_type("noop", _noop_plot)
+        paths = resolve_paths(DEFAULT_CONFIG.paths, project_root=tmp_path)
+        return render_figure(spec, config=DEFAULT_CONFIG, resolved_paths=paths, **kwargs)
+
+    @staticmethod
+    def _spec(**fields: object) -> FigureSpec:
+        return FigureSpec(name="fig", panels=(PanelSpec(name="A", plot_type="noop"),), **fields)
+
+    def test_override_of_a_figure_field(self, tmp_path: Path) -> None:
+        spec = self._spec(title="Original")
+        handle = self._render(spec, tmp_path, overrides={"title": "Changed"})
+        assert handle.figure._suptitle.get_text() == "Changed"
+        assert handle.spec.title == "Changed"
+        assert spec.title == "Original"
+
+    def test_override_of_an_export_setting(self, tmp_path: Path) -> None:
+        widths = {}
+        for dpi in (50, 100):
+            handle = self._render(self._spec(), tmp_path, formats=("png",), overrides={"dpi": dpi})
+            widths[dpi] = plt.imread(handle.export_paths["png"]).shape[1]
+        assert widths[100] == pytest.approx(2 * widths[50], abs=2)
+
+    def test_export_setting_keeps_the_other_settings(self, tmp_path: Path) -> None:
+        spec = self._spec(export=ExportSpec(dpi=50, subdirectory="drafts"))
+        handle = self._render(
+            spec, tmp_path, overrides={"dpi": 100, "export": {"transparent": True}}
+        )
+        assert handle.spec.export == ExportSpec(dpi=100, subdirectory="drafts", transparent=True)
+
+    def test_hooks_receive_the_overridden_spec(self, tmp_path: Path) -> None:
+        titles: list[str] = []
+        register_hook(HookName.PRE_RENDER, lambda **kw: titles.append(kw["spec"].title))
+        self._render(self._spec(title="Original"), tmp_path, overrides={"title": "Changed"})
+        assert titles == ["Changed"]
+
+    @pytest.mark.parametrize("key", ["dpii", "formats"])
+    def test_unknown_override_is_an_error(self, tmp_path: Path, key: str) -> None:
+        with pytest.raises(RenderError, match=key):
+            self._render(self._spec(), tmp_path, overrides={key: 600})
+
+    def test_render_forwards_the_overrides(self, tmp_path: Path) -> None:
+        register_plot_type("noop", _noop_plot)
+        paths = resolve_paths(DEFAULT_CONFIG.paths, project_root=tmp_path)
+        handle = eikon.render(
+            self._spec(), config=DEFAULT_CONFIG, resolved_paths=paths, overrides={"dpi": 600}
+        )
+        assert handle.spec.export == ExportSpec(dpi=600)

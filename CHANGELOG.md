@@ -31,6 +31,8 @@ The command line follows the [command-line conventions](https://github.com/esthe
 
 ### Fixed
 
+- **Breaking:** The argument `overrides` of `render()` and `render_figure()` changes the rendered specification, as the guide documents it; no stage read it. A key names a field of `FigureSpec` or an export setting, such as `{"dpi": 600}`, and an unknown key raises `RenderError`.
+- `merge_spec_override()` parses the `margin_labels` given as raw dictionaries, as it parses the other typed fields.
 - `merge_spec_override()` merges a partial `layout` or `export` section into a specification that leaves optional fields unset, instead of raising `TypeError`.
 - `import eikon.cli` and `python -m eikon` no longer fail on a circular import: the commands build their project session in `eikon.cli._context`.
 

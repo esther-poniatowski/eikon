@@ -294,13 +294,17 @@ Render a figure from its specification — the main pipeline entry point.
   * **resolved_paths** ([*ResolvedPaths*](config.md#eikon.config._resolver.ResolvedPaths) *,* *optional*) – Pre-resolved paths.
   * **formats** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Export format names (e.g. `("pdf", "svg")`).  Empty = no export.
   * **show** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to display the figure interactively after rendering.
-  * **overrides** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *,* *optional*) – Per-call keyword overrides forwarded to the pipeline.
+  * **overrides** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]* *,* *optional*) – Changes applied to *spec* for this call, before the first stage.
+    A key names a field of `FigureSpec`, or a setting of
+    `ExportSpec` other than `formats`, such as
+    `{"dpi": 600}`.
 * **Returns:**
-  A handle to the rendered figure.
+  A handle to the rendered figure, whose `spec` holds the overrides.
 * **Return type:**
   [FigureHandle](#eikon.render._handle.FigureHandle)
 * **Raises:**
-  [**RenderError**](types.md#eikon.exceptions.RenderError) – If any stage of the pipeline fails.
+  [**RenderError**](types.md#eikon.exceptions.RenderError) – If an override is unknown or invalid, or if any stage of the
+      pipeline fails.
 
 <a id="module-eikon.render._margin_labels"></a>
 
