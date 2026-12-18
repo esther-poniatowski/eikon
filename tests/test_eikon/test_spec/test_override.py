@@ -1,5 +1,6 @@
 """Tests for eikon.spec._override."""
 
+from eikon.export._config import ExportSpec
 from eikon.layout._grid import LayoutSpec
 from eikon.spec._figure import FigureSpec
 from eikon.spec._override import merge_spec_override
@@ -29,6 +30,11 @@ class TestMergeSpecOverride:
         assert isinstance(merged.layout, LayoutSpec)
         assert merged.layout.rows == 1
         assert merged.layout.cols == 3
+
+    def test_merge_export(self):
+        base = FigureSpec(name="fig", export=ExportSpec(formats=("pdf",)))
+        merged = merge_spec_override(base, {"export": {"dpi": 150}})
+        assert merged.export == ExportSpec(formats=("pdf",), dpi=150)
 
     def test_override_panels_from_dicts(self):
         base = FigureSpec(
