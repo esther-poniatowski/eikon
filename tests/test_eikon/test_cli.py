@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import click
 import matplotlib
 import matplotlib.pyplot as plt
 import pytest
@@ -211,9 +212,11 @@ class TestCliRoot:
     def test_help_lists_root_and_config(self):
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "--root" in result.output
-        assert "--config" in result.output
-        assert "--project-root" not in result.output
+        # Typer colours its help under GitHub Actions, which splits the names of the options.
+        output = click.unstyle(result.output)
+        assert "--root" in output
+        assert "--config" in output
+        assert "--project-root" not in output
 
 
 class TestCliSettings:
