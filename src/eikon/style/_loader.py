@@ -135,7 +135,7 @@ def _from_yaml_file(path: Path) -> StyleSheet:
 def _from_mplstyle_file(path: Path) -> StyleSheet:
     """Wrap a .mplstyle file as a StyleSheet with rc_overrides."""
     try:
-        rc: dict[str, Any] = dict(mpl_style.library[path.stem])
+        rc: dict[str, Any] = dict(mpl_style.library[path.stem].items())
     except KeyError:
         # Not in the library — read it manually
         rc = _parse_mplstyle(path)
@@ -178,7 +178,7 @@ def _from_matplotlib_style(name: str) -> StyleSheet:
 
     return StyleSheet(
         name=name,
-        rc_overrides=dict(mpl_style.library[name]),
+        rc_overrides=dict(mpl_style.library[name].items()),
     )
 
 

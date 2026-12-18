@@ -84,16 +84,23 @@ def style_context(
     """
     params = to_rcparams(sheet)
 
+    # Since version 3.11, the annotations of Matplotlib accept only the literal names of its
+    # parameters, whereas the names of a style sheet are known at run time, when Matplotlib
+    # validates them.
     snapshot: dict[str, Any] = {}
     if debug:
-        snapshot = {k: mpl.rcParams[k] for k in params if k in mpl.rcParams}
+        snapshot = {
+            k: mpl.rcParams[k]  # type: ignore[index, unused-ignore]
+            for k in params
+            if k in mpl.rcParams
+        }
 
-    with mpl.rc_context(rc=params):
+    with mpl.rc_context(rc=params):  # type: ignore[arg-type, unused-ignore]
         yield
 
     if debug:
         for key, original in snapshot.items():
-            current = mpl.rcParams[key]
+            current = mpl.rcParams[key]  # type: ignore[index, unused-ignore]
             if current != original:
                 warnings.warn(
                     f"rcParams[{key!r}] was not restored after "
