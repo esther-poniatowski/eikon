@@ -18,10 +18,7 @@ def _lazy_import_seaborn() -> Any:
     try:
         import seaborn as sns  # type: ignore[import-untyped]
     except ImportError:
-        msg = (
-            "seaborn is required for sns.* plot types. "
-            "Install it with: pip install seaborn"
-        )
+        msg = "seaborn is required for sns.* plot types. " "Install it with: pip install seaborn"
         raise ImportError(msg) from None
     return sns
 

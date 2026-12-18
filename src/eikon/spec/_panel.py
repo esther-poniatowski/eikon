@@ -15,8 +15,7 @@ __all__ = ["PanelSpec"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class PanelSpec:
-    """Specification for one axes panel within a figure.
-    """
+    """Specification for one axes panel within a figure."""
 
     name: str
     """Panel identifier (e.g. ``"A"``, ``"top-left"``)."""

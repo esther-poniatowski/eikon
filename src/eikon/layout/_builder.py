@@ -25,8 +25,7 @@ __all__ = ["BuiltLayout", "build_layout"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class BuiltLayout:
-    """Result of building a layout: a Figure and its named Axes.
-    """
+    """Result of building a layout: a Figure and its named Axes."""
 
     figure: Figure
     """The matplotlib Figure object."""

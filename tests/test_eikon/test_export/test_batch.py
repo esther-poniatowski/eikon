@@ -58,9 +58,7 @@ class TestBatchExport:
             assert path.exists()
             assert path.suffix == f".{fmt_name}"
 
-    def test_no_formats_returns_empty(
-        self, tmp_path: Path, sample_figure: plt.Figure
-    ) -> None:
+    def test_no_formats_returns_empty(self, tmp_path: Path, sample_figure: plt.Figure) -> None:
         defaults = ExportDefaults(formats=())
         paths = batch_export(
             figure=sample_figure,
@@ -70,9 +68,7 @@ class TestBatchExport:
         )
         assert paths == {}
 
-    def test_spec_overrides_formats(
-        self, tmp_path: Path, sample_figure: plt.Figure
-    ) -> None:
+    def test_spec_overrides_formats(self, tmp_path: Path, sample_figure: plt.Figure) -> None:
         spec = ExportSpec(formats=("svg",))
         paths = batch_export(
             figure=sample_figure,

@@ -70,8 +70,7 @@ class ExportSpec:
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class ResolvedExportConfig:
-    """Fully resolved export configuration — no optional fields.
-    """
+    """Fully resolved export configuration — no optional fields."""
 
     formats: tuple[ExportFormat, ...]
     """Export file formats."""
@@ -128,9 +127,7 @@ def resolve_export_config(
         formats=formats,
         dpi=override.dpi if override.dpi is not None else defaults.dpi,
         transparent=(
-            override.transparent
-            if override.transparent is not None
-            else defaults.transparent
+            override.transparent if override.transparent is not None else defaults.transparent
         ),
         bbox_inches=defaults.bbox_inches,
         pad_inches=defaults.pad_inches,

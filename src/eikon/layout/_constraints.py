@@ -102,11 +102,7 @@ def _placement_cells(
     row_stop = placement.row_slice.stop if placement.row_slice.stop is not None else (row_start + 1)
     col_start = placement.col_slice.start if placement.col_slice.start is not None else 0
     col_stop = placement.col_slice.stop if placement.col_slice.stop is not None else (col_start + 1)
-    return [
-        (r, c)
-        for r in range(row_start, row_stop)
-        for c in range(col_start, col_stop)
-    ]
+    return [(r, c) for r in range(row_start, row_stop) for c in range(col_start, col_stop)]
 
 
 def validate_layout_strict(

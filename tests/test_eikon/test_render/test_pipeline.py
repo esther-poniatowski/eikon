@@ -196,9 +196,7 @@ class TestRenderFigure:
         paths.styles_dir.mkdir(parents=True, exist_ok=True)
         spec = FigureSpec(
             name="per-panel",
-            panels=(
-                PanelSpec(name="A", plot_type="noop", style="publication"),
-            ),
+            panels=(PanelSpec(name="A", plot_type="noop", style="publication"),),
         )
         handle = render_figure(spec, config=DEFAULT_CONFIG, resolved_paths=paths)
         assert handle.figure is not None
@@ -210,7 +208,8 @@ class TestRenderFigure:
         styles_dir.mkdir(parents=True, exist_ok=True)
         # Create base user style
         (styles_dir / "my-base.yaml").write_text(
-            "name: my-base\nfont_size: 9.0\n", encoding="utf-8",
+            "name: my-base\nfont_size: 9.0\n",
+            encoding="utf-8",
         )
         # Create child user style extending the base
         (styles_dir / "my-child.yaml").write_text(
@@ -234,7 +233,10 @@ class TestRenderFigure:
             panels=(PanelSpec(name="A", plot_type="noop"),),
         )
         handle = render_figure(
-            spec, config=DEFAULT_CONFIG, resolved_paths=paths, formats=("pdf",),
+            spec,
+            config=DEFAULT_CONFIG,
+            resolved_paths=paths,
+            formats=("pdf",),
         )
         assert "pdf" in handle.export_paths
         assert Path(handle.export_paths["pdf"]).exists()

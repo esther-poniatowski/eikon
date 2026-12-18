@@ -86,13 +86,20 @@ class TestResolveStyleChain:
 
     def test_multi_level_chain(self) -> None:
         grandparent = StyleSheet(
-            name="gp", font_family="serif", font_size=8.0, line_width=0.5,
+            name="gp",
+            font_family="serif",
+            font_size=8.0,
+            line_width=0.5,
         )
         parent = StyleSheet(
-            name="parent", font_size=10.0, extends=("gp",),
+            name="parent",
+            font_size=10.0,
+            extends=("gp",),
         )
         child = StyleSheet(
-            name="child", line_width=1.0, extends=("parent",),
+            name="child",
+            line_width=1.0,
+            extends=("parent",),
         )
         registry = {"gp": grandparent, "parent": parent}
         result = resolve_style_chain(child, registry)

@@ -15,6 +15,7 @@ def _ensure_registered():
     import importlib
 
     import eikon.contrib._seaborn
+
     importlib.reload(eikon.contrib._seaborn)
     yield
     _clear_registry()
@@ -23,10 +24,16 @@ def _ensure_registered():
 class TestSeabornPlotTypes:
     """Seaborn wrappers are registered and raise ImportError when seaborn is missing."""
 
-    @pytest.mark.parametrize("name", [
-        "sns.lineplot", "sns.scatterplot", "sns.heatmap",
-        "sns.boxplot", "sns.violinplot",
-    ])
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "sns.lineplot",
+            "sns.scatterplot",
+            "sns.heatmap",
+            "sns.boxplot",
+            "sns.violinplot",
+        ],
+    )
     def test_registered(self, name: str) -> None:
         fn = get_plot_type(name)
         assert callable(fn)

@@ -39,7 +39,9 @@ def draw_panel(
     UnknownPlotTypeError
         If the panel's ``plot_type`` is not registered.
     """
-    plot_fn = extensions.get_plot_type(panel.plot_type) if extensions else get_plot_type(panel.plot_type)
+    plot_fn = (
+        extensions.get_plot_type(panel.plot_type) if extensions else get_plot_type(panel.plot_type)
+    )
 
     data_kwargs = {}
     if panel.data is not None:

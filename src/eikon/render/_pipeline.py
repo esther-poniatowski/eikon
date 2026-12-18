@@ -92,7 +92,10 @@ def stage_build_layout(
 
     with style_context(style):
         built = build_layout(
-            layout_spec, placements, figure_size=figure_size, dpi=dpi,
+            layout_spec,
+            placements,
+            figure_size=figure_size,
+            dpi=dpi,
         )
     return ResolvedLayout(built=built)
 

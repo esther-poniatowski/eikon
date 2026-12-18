@@ -87,6 +87,7 @@ def get_handler(fmt: ExportFormat) -> _HandlerFn:
     def _make_handler(format_str: str, *, use_dpi: bool = True) -> _HandlerFn:
         def handler(figure: Any, path: Path, config: ResolvedExportConfig) -> None:
             _save_default(figure, path, config, fmt=format_str, use_dpi=use_dpi)
+
         return handler
 
     _builtins: dict[ExportFormat, _HandlerFn] = {

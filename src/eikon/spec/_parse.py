@@ -77,11 +77,7 @@ def parse_figure_spec(raw: dict[str, Any]) -> FigureSpec:
 
     panels = tuple(_build_panel(p) for p in raw.get("panels", []))
 
-    margin_labels = (
-        _build_margin_labels(raw["margin_labels"])
-        if "margin_labels" in raw
-        else None
-    )
+    margin_labels = _build_margin_labels(raw["margin_labels"]) if "margin_labels" in raw else None
 
     layout = parse_layout_spec(raw["layout"]) if "layout" in raw else None
     export = _build_export_spec(raw["export"]) if "export" in raw else None
@@ -145,15 +141,12 @@ def _build_margin_labels(raw: dict[str, Any]) -> dict[str, MarginLabelSpec]:
 
         level_styles = None
         if "level_styles" in edge_raw:
-            level_styles = tuple(
-                _build_margin_style(ls) for ls in edge_raw["level_styles"]
-            )
+            level_styles = tuple(_build_margin_style(ls) for ls in edge_raw["level_styles"])
 
         label_styles = None
         if "label_styles" in edge_raw:
             label_styles = {
-                text: _build_margin_style(s)
-                for text, s in edge_raw["label_styles"].items()
+                text: _build_margin_style(s) for text, s in edge_raw["label_styles"].items()
             }
 
         target = MarginTarget()

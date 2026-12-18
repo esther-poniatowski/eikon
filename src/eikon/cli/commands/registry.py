@@ -34,13 +34,9 @@ def _stored_spec_path(spec_path: str, root: Path) -> str | None:
 @app.command("list")
 def registry_list(
     ctx: typer.Context,
-    tags: list[str] = typer.Option(
-        [], "--tag", "-t", help="Filter by tag (repeatable)."
-    ),
+    tags: list[str] = typer.Option([], "--tag", "-t", help="Filter by tag (repeatable)."),
     group: str = typer.Option("", "--group", "-g", help="Filter by group."),
-    match_all: bool = typer.Option(
-        False, "--match-all", help="Require all tags to match."
-    ),
+    match_all: bool = typer.Option(False, "--match-all", help="Require all tags to match."),
 ) -> None:
     reg = _load_reg(ctx)
 
@@ -67,9 +63,7 @@ def registry_list(
 def registry_add(
     ctx: typer.Context,
     name: str = typer.Argument(..., help="Figure name to register."),
-    tags: list[str] = typer.Option(
-        [], "--tag", "-t", help="Tag (repeatable)."
-    ),
+    tags: list[str] = typer.Option([], "--tag", "-t", help="Tag (repeatable)."),
     group: str = typer.Option("", "--group", "-g", help="Group key."),
     on_conflict: str = typer.Option(
         "update", "--on-conflict", help="Conflict strategy: update, fail, skip."

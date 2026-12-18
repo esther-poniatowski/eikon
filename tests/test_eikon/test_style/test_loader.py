@@ -16,16 +16,18 @@ class TestLoadFromDict:
         assert sheet.name == "test"
 
     def test_full_dict(self) -> None:
-        sheet = load_style({
-            "name": "full",
-            "font_family": "serif",
-            "font_size": 10.0,
-            "line_width": 1.0,
-            "palette": ["#aaa", "#bbb"],
-            "figure_size": [7.0, 5.0],
-            "rc_overrides": {"axes.grid": True},
-            "extends": ["publication"],
-        })
+        sheet = load_style(
+            {
+                "name": "full",
+                "font_family": "serif",
+                "font_size": 10.0,
+                "line_width": 1.0,
+                "palette": ["#aaa", "#bbb"],
+                "figure_size": [7.0, 5.0],
+                "rc_overrides": {"axes.grid": True},
+                "extends": ["publication"],
+            }
+        )
         assert sheet.font_family == "serif"
         assert sheet.palette == ("#aaa", "#bbb")
         assert sheet.figure_size == (7.0, 5.0)

@@ -28,9 +28,7 @@ def cli_render_by_name(
         spec_path = session.paths.specs_dir / f"{name}.yaml"
 
     if not spec_path.is_file():
-        typer.echo(
-            f"Spec file not found for registered figure {name!r}: {spec_path}", err=True
-        )
+        typer.echo(f"Spec file not found for registered figure {name!r}: {spec_path}", err=True)
         raise typer.Exit(code=1)
 
     figure_spec = parse_figure_file(spec_path)

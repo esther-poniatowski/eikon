@@ -22,8 +22,7 @@ __all__ = ["FigureSpec", "TitleConfig", "SharedLegendConfig"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class TitleConfig:
-    """Keyword arguments forwarded to :meth:`matplotlib.figure.Figure.suptitle`.
-    """
+    """Keyword arguments forwarded to :meth:`matplotlib.figure.Figure.suptitle`."""
 
     fontsize: float | None = None
     """Font size in points."""
@@ -57,8 +56,7 @@ class TitleConfig:
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class SharedLegendConfig:
-    """Configuration for a shared figure-level legend.
-    """
+    """Configuration for a shared figure-level legend."""
 
     loc: str | None = None
     """Legend location (e.g. ``"upper right"``)."""
@@ -88,8 +86,7 @@ class SharedLegendConfig:
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class FigureSpec:
-    """Declarative specification for a single figure.
-    """
+    """Declarative specification for a single figure."""
 
     name: str
     """Unique identifier for this figure within the project."""

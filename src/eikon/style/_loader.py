@@ -164,7 +164,7 @@ def _parse_mplstyle(path: Path) -> dict[str, Any]:
             continue
         # Strip inline comments (not inside quoted strings)
         if "#" in value and not (value.startswith(("'", '"')) and value.endswith(("'", '"'))):
-            value = value[:value.index("#")].strip()
+            value = value[: value.index("#")].strip()
         try:
             validate = getattr(mpl.rcParams, "validate", {})
             params[key] = validate[key](value)

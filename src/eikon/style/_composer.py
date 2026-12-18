@@ -88,9 +88,7 @@ def resolve_style_chain(
             from eikon.exceptions import StyleNotFoundError
 
             raise StyleNotFoundError(parent_name)
-        resolved_parents.append(
-            resolve_style_chain(parent, registry, _seen=seen)
-        )
+        resolved_parents.append(resolve_style_chain(parent, registry, _seen=seen))
 
     # Compose all parents left-to-right, then overlay the leaf
     base = compose_styles(*resolved_parents)
@@ -107,26 +105,11 @@ def _overlay(base: StyleSheet, top: StyleSheet) -> StyleSheet:
     return replace(
         base,
         name=top.name,
-        font_family=(
-            top.font_family if top.font_family is not None
-            else base.font_family
-        ),
-        font_size=(
-            top.font_size if top.font_size is not None
-            else base.font_size
-        ),
-        line_width=(
-            top.line_width if top.line_width is not None
-            else base.line_width
-        ),
-        palette=(
-            top.palette if top.palette is not None
-            else base.palette
-        ),
-        figure_size=(
-            top.figure_size if top.figure_size is not None
-            else base.figure_size
-        ),
+        font_family=(top.font_family if top.font_family is not None else base.font_family),
+        font_size=(top.font_size if top.font_size is not None else base.font_size),
+        line_width=(top.line_width if top.line_width is not None else base.line_width),
+        palette=(top.palette if top.palette is not None else base.palette),
+        figure_size=(top.figure_size if top.figure_size is not None else base.figure_size),
         rc_overrides=merged_rc,
         extends=(),  # Fully resolved; no further parents
     )

@@ -86,7 +86,9 @@ class TestLoadRegistry:
         reg = load_registry()
         assert len(reg) == 0
 
-    def test_load_registry_persists(self, tmp_project: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_load_registry_persists(
+        self, tmp_project: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         monkeypatch.chdir(tmp_project)
         reg = load_registry()
         reg.register("fig1", tags=("a",))

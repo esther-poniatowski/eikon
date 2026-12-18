@@ -14,13 +14,9 @@ def cli_batch(
     specs: list[str] = typer.Argument(
         None, help="Spec files to render. If omitted, scans the specs directory."
     ),
-    tags: list[str] = typer.Option(
-        [], "--tag", "-t", help="Filter by tag (repeatable)."
-    ),
+    tags: list[str] = typer.Option([], "--tag", "-t", help="Filter by tag (repeatable)."),
     group: str = typer.Option("", "--group", "-g", help="Filter by group."),
-    match_all: bool = typer.Option(
-        False, "--match-all", help="Require all tags to match."
-    ),
+    match_all: bool = typer.Option(False, "--match-all", help="Require all tags to match."),
     formats: list[str] = typer.Option(
         [], "--format", "-f", help="Export format(s): pdf, svg, png."
     ),

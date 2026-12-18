@@ -57,22 +57,28 @@ class TestValidateFigureSpec:
         assert any("non-empty" in e for e in errors)
 
     def test_panel_missing_fields(self):
-        errors = validate_figure_spec({
-            "name": "fig",
-            "panels": [{"name": "A"}],
-        })
+        errors = validate_figure_spec(
+            {
+                "name": "fig",
+                "panels": [{"name": "A"}],
+            }
+        )
         assert any("plot_type" in e for e in errors)
 
     def test_invalid_layout_rows(self):
-        errors = validate_figure_spec({
-            "name": "fig",
-            "layout": {"rows": 0, "cols": 1},
-        })
+        errors = validate_figure_spec(
+            {
+                "name": "fig",
+                "layout": {"rows": 0, "cols": 1},
+            }
+        )
         assert any("rows" in e for e in errors)
 
     def test_invalid_panel_span_shape(self):
-        errors = validate_figure_spec({
-            "name": "fig",
-            "panels": [{"name": "A", "plot_type": "line", "row": [0], "col": 0}],
-        })
+        errors = validate_figure_spec(
+            {
+                "name": "fig",
+                "panels": [{"name": "A", "plot_type": "line", "row": [0], "col": 0}],
+            }
+        )
         assert any("two-item span" in e for e in errors)

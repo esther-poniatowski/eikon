@@ -70,11 +70,7 @@ def filter_by_group(
     dict[str, dict[str, Any]]
         Filtered entries.
     """
-    return {
-        name: entry
-        for name, entry in entries.items()
-        if entry.get("group", "") == group
-    }
+    return {name: entry for name, entry in entries.items() if entry.get("group", "") == group}
 
 
 def filter_entries(

@@ -14,8 +14,7 @@ __all__ = ["MarginLabelSpec", "MarginLabelStyle", "MarginTarget"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class MarginLabelStyle:
-    """Visual style for margin label text and optional background strip.
-    """
+    """Visual style for margin label text and optional background strip."""
 
     bg_color: str | None = None
     """Background color for the label strip.  ``None`` = transparent."""
@@ -51,8 +50,7 @@ class MarginTarget:
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class MarginLabelSpec:
-    """Specification for labels on one edge of the figure.
-    """
+    """Specification for labels on one edge of the figure."""
 
     labels: tuple[str, ...] | dict[str, Any]
     """Label content.  A flat tuple gives one label per grid cell.

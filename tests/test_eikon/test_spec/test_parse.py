@@ -40,11 +40,13 @@ class TestParseFigureSpec:
     def test_panel_with_data_binding(self):
         raw = {
             "name": "fig",
-            "panels": [{
-                "name": "A",
-                "plot_type": "line",
-                "data": {"source": "data.csv", "x": "time", "y": "value"},
-            }],
+            "panels": [
+                {
+                    "name": "A",
+                    "plot_type": "line",
+                    "data": {"source": "data.csv", "x": "time", "y": "value"},
+                }
+            ],
         }
         spec = parse_figure_spec(raw)
         assert spec.panels[0].data is not None
@@ -52,24 +54,30 @@ class TestParseFigureSpec:
         assert spec.panels[0].data.x == "time"
 
     def test_auto_size_default_false(self):
-        spec = parse_figure_spec({
-            "name": "fig",
-            "panels": [{"name": "A", "plot_type": "line"}],
-        })
+        spec = parse_figure_spec(
+            {
+                "name": "fig",
+                "panels": [{"name": "A", "plot_type": "line"}],
+            }
+        )
         assert spec.panels[0].auto_size is False
 
     def test_auto_size_parsed(self):
-        spec = parse_figure_spec({
-            "name": "fig",
-            "panels": [{"name": "A", "plot_type": "line", "auto_size": True}],
-        })
+        spec = parse_figure_spec(
+            {
+                "name": "fig",
+                "panels": [{"name": "A", "plot_type": "line", "auto_size": True}],
+            }
+        )
         assert spec.panels[0].auto_size is True
 
     def test_title_kwargs_parsed(self):
-        spec = parse_figure_spec({
-            "name": "fig",
-            "title_kwargs": {"y": 0.95, "fontsize": 14},
-        })
+        spec = parse_figure_spec(
+            {
+                "name": "fig",
+                "title_kwargs": {"y": 0.95, "fontsize": 14},
+            }
+        )
         assert isinstance(spec.title_kwargs, TitleConfig)
         assert spec.title_kwargs.y == 0.95
         assert spec.title_kwargs.fontsize == 14.0
@@ -79,19 +87,23 @@ class TestParseFigureSpec:
         assert spec.title_kwargs is None
 
     def test_shared_legend_parsed(self):
-        spec = parse_figure_spec({
-            "name": "fig",
-            "shared_legend": {"loc": "upper right", "ncol": 2},
-        })
+        spec = parse_figure_spec(
+            {
+                "name": "fig",
+                "shared_legend": {"loc": "upper right", "ncol": 2},
+            }
+        )
         assert isinstance(spec.shared_legend, SharedLegendConfig)
         assert spec.shared_legend.loc == "upper right"
         assert spec.shared_legend.ncol == 2
 
     def test_shared_legend_empty_dict(self):
-        spec = parse_figure_spec({
-            "name": "fig",
-            "shared_legend": {},
-        })
+        spec = parse_figure_spec(
+            {
+                "name": "fig",
+                "shared_legend": {},
+            }
+        )
         assert isinstance(spec.shared_legend, SharedLegendConfig)
         assert spec.shared_legend.to_kwargs() == {}
 
@@ -100,21 +112,27 @@ class TestParseFigureSpec:
         assert spec.shared_legend is None
 
     def test_hide_spines_parsed(self):
-        spec = parse_figure_spec({
-            "name": "fig",
-            "panels": [{
-                "name": "A",
-                "plot_type": "line",
-                "hide_spines": ["top", "right"],
-            }],
-        })
+        spec = parse_figure_spec(
+            {
+                "name": "fig",
+                "panels": [
+                    {
+                        "name": "A",
+                        "plot_type": "line",
+                        "hide_spines": ["top", "right"],
+                    }
+                ],
+            }
+        )
         assert spec.panels[0].hide_spines == ("top", "right")
 
     def test_hide_spines_default_none(self):
-        spec = parse_figure_spec({
-            "name": "fig",
-            "panels": [{"name": "A", "plot_type": "line"}],
-        })
+        spec = parse_figure_spec(
+            {
+                "name": "fig",
+                "panels": [{"name": "A", "plot_type": "line"}],
+            }
+        )
         assert spec.panels[0].hide_spines is None
 
 
@@ -136,14 +154,16 @@ class TestParseLayoutSpec:
     def test_ratios_and_spacing(self):
         from eikon.spec._parse import parse_layout_spec
 
-        layout = parse_layout_spec({
-            "rows": 2,
-            "cols": 2,
-            "width_ratios": [1.0, 2.0],
-            "height_ratios": [1.0, 0.5],
-            "wspace": 0.3,
-            "hspace": 0.4,
-        })
+        layout = parse_layout_spec(
+            {
+                "rows": 2,
+                "cols": 2,
+                "width_ratios": [1.0, 2.0],
+                "height_ratios": [1.0, 0.5],
+                "wspace": 0.3,
+                "hspace": 0.4,
+            }
+        )
         assert layout.width_ratios == (1.0, 2.0)
         assert layout.height_ratios == (1.0, 0.5)
         assert layout.wspace == 0.3

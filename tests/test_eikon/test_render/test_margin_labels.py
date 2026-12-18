@@ -63,7 +63,8 @@ class TestResolveHierarchy:
 
         # Level 0 (outermost): PTD spans 2, CLK spans 2
         outer = sorted(
-            [s for s in spans if s.level == 0], key=lambda s: s.start,
+            [s for s in spans if s.level == 0],
+            key=lambda s: s.start,
         )
         assert len(outer) == 2
         assert outer[0] == LabelSpan(text="PTD", level=0, start=0, span=2)
@@ -71,7 +72,8 @@ class TestResolveHierarchy:
 
         # Level 1 (innermost): 4 individual labels
         inner = sorted(
-            [s for s in spans if s.level == 1], key=lambda s: s.start,
+            [s for s in spans if s.level == 1],
+            key=lambda s: s.start,
         )
         assert len(inner) == 4
         assert inner[0].text == "active"
@@ -140,8 +142,11 @@ def _make_built(
     hspace: float | None = None,
 ) -> BuiltLayout:
     layout = LayoutSpec(
-        rows=rows, cols=cols, constrained_layout=False,
-        wspace=wspace, hspace=hspace,
+        rows=rows,
+        cols=cols,
+        constrained_layout=False,
+        wspace=wspace,
+        hspace=hspace,
     )
     panels = tuple(
         PanelSpec(name=f"p{r}_{c}", plot_type="noop", row=r, col=c)
@@ -157,7 +162,10 @@ class TestComputeCellEdges:
         built = _make_built(rows=1, cols=3)
         target = MarginTarget(kind="layout")
         starts, ends, anchor_min, anchor_max = compute_cell_edges(
-            built.figure, built, target, "top",
+            built.figure,
+            built,
+            target,
+            "top",
         )
         # 3 columns → 3 cells
         assert len(starts) == 3
@@ -173,7 +181,10 @@ class TestComputeCellEdges:
         built = _make_built(rows=3, cols=1)
         target = MarginTarget(kind="layout")
         starts, ends, anchor_min, anchor_max = compute_cell_edges(
-            built.figure, built, target, "left",
+            built.figure,
+            built,
+            target,
+            "left",
         )
         # 3 rows → 3 cells
         assert len(starts) == 3
@@ -186,7 +197,10 @@ class TestComputeCellEdges:
         built = _make_built(rows=1, cols=3, wspace=0.4)
         target = MarginTarget(kind="layout")
         starts, ends, _, _ = compute_cell_edges(
-            built.figure, built, target, "top",
+            built.figure,
+            built,
+            target,
+            "top",
         )
         assert len(starts) == 3
         assert len(ends) == 3
@@ -199,7 +213,10 @@ class TestComputeCellEdges:
         built = _make_built(rows=3, cols=1, hspace=0.4)
         target = MarginTarget(kind="layout")
         starts, ends, _, _ = compute_cell_edges(
-            built.figure, built, target, "left",
+            built.figure,
+            built,
+            target,
+            "left",
         )
         assert len(starts) == 3
         assert len(ends) == 3
@@ -209,7 +226,10 @@ class TestComputeCellEdges:
         built = _make_built(rows=1, cols=1)
         target = MarginTarget(kind="virtual", axes="p0_0", grid=(3, 6))
         starts, ends, anchor_min, anchor_max = compute_cell_edges(
-            built.figure, built, target, "top",
+            built.figure,
+            built,
+            target,
+            "top",
         )
         assert len(starts) == 6  # 6 cols
         assert len(ends) == 6
@@ -222,7 +242,10 @@ class TestComputeCellEdges:
         built = _make_built(rows=1, cols=1)
         target = MarginTarget(kind="virtual", axes="p0_0", grid=(3, 6))
         starts, ends, anchor_min, anchor_max = compute_cell_edges(
-            built.figure, built, target, "left",
+            built.figure,
+            built,
+            target,
+            "left",
         )
         assert len(starts) == 3  # 3 rows
         assert len(ends) == 3
@@ -354,7 +377,9 @@ class TestDrawMarginLabels:
             "top": MarginLabelSpec(
                 labels=("A", "B"),
                 style=MarginLabelStyle(
-                    text_color="red", fontsize=12.0, fontweight="bold",
+                    text_color="red",
+                    fontsize=12.0,
+                    fontweight="bold",
                 ),
             ),
         }

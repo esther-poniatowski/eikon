@@ -21,8 +21,7 @@ __all__ = ["RenderContext"]
 
 @dataclass(kw_only=True, slots=True)
 class RenderContext:
-    """Mutable state for a single render pass.
-    """
+    """Mutable state for a single render pass."""
 
     spec: FigureSpec
     """The figure specification being rendered."""

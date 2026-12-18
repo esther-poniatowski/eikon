@@ -13,8 +13,7 @@ __all__ = ["DataBinding"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class DataBinding:
-    """Reference to data for a panel.
-    """
+    """Reference to data for a panel."""
 
     source: str | Path = ""
     """Path to a data file or a named data source identifier."""

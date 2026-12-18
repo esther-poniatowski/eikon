@@ -65,7 +65,9 @@ class TestBuildLayout:
         layout = LayoutSpec(rows=1, cols=1)
         placements = (_placement("A", (0, 1), (0, 1)),)
         result = build_layout(
-            layout, placements, figure_size=(10.0, 8.0),
+            layout,
+            placements,
+            figure_size=(10.0, 8.0),
         )
         fig_size = result.figure.get_size_inches()
         assert fig_size[0] == pytest.approx(10.0)
@@ -79,7 +81,9 @@ class TestBuildLayout:
 
     def test_width_ratios(self) -> None:
         layout = LayoutSpec(
-            rows=1, cols=2, width_ratios=(2.0, 1.0),
+            rows=1,
+            cols=2,
+            width_ratios=(2.0, 1.0),
         )
         placements = (
             _placement("A", (0, 1), (0, 1)),
@@ -102,7 +106,10 @@ class TestBuildLayout:
 
     def test_spacing_parameters(self) -> None:
         layout = LayoutSpec(
-            rows=2, cols=2, wspace=0.5, hspace=0.5,
+            rows=2,
+            cols=2,
+            wspace=0.5,
+            hspace=0.5,
             constrained_layout=False,
         )
         placements = (

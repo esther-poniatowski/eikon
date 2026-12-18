@@ -43,19 +43,21 @@ _EDGE_ALIGNMENT: dict[str, dict[str, Any]] = {
 # Internal data structure
 # ---------------------------------------------------------------------------
 
+
 @dataclass(frozen=True, slots=True)
 class LabelSpan:
     """A resolved label with its position in the grid."""
 
     text: str
-    level: int   # 0 = outermost
-    start: int   # starting cell index
-    span: int    # number of cells spanned
+    level: int  # 0 = outermost
+    start: int  # starting cell index
+    span: int  # number of cells spanned
 
 
 # ---------------------------------------------------------------------------
 # Hierarchy resolution
 # ---------------------------------------------------------------------------
+
 
 def resolve_label_hierarchy(
     labels: tuple[str, ...] | dict[str, Any],
@@ -143,6 +145,7 @@ def _count_leaves(d: dict[str, Any]) -> int:
 # ---------------------------------------------------------------------------
 # Geometry resolution
 # ---------------------------------------------------------------------------
+
 
 def compute_cell_edges(
     fig: Figure,
@@ -266,6 +269,7 @@ def _cell_edges_virtual(
 # Drawing
 # ---------------------------------------------------------------------------
 
+
 def draw_margin_labels(
     fig: Figure,
     built: BuiltLayout,
@@ -298,7 +302,10 @@ def _draw_edge(
     """Draw all label levels for a single edge."""
     spans, n_levels = resolve_label_hierarchy(spec.labels)
     cell_starts, cell_ends, anchor_min_perp, anchor_max_perp = compute_cell_edges(
-        fig, built, spec.target, edge,
+        fig,
+        built,
+        spec.target,
+        edge,
     )
 
     # Apply cell_range restriction.

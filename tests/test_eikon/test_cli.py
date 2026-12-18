@@ -149,9 +149,7 @@ class TestCliRoot:
 
     def test_root_option(self, tmp_project: Path, monkeypatch):
         monkeypatch.chdir(tmp_project)
-        result = runner.invoke(
-            app, ["--root", str(tmp_project), "registry", "list"]
-        )
+        result = runner.invoke(app, ["--root", str(tmp_project), "registry", "list"])
         assert result.exit_code == 0
         assert "deprecated" not in result.output
 
@@ -206,9 +204,7 @@ class TestCliRoot:
         assert (tmp_project / "eikon-registry.yaml").is_file()
 
     def test_retired_project_root_is_rejected(self, tmp_project: Path):
-        result = runner.invoke(
-            app, ["--project-root", str(tmp_project), "registry", "list"]
-        )
+        result = runner.invoke(app, ["--project-root", str(tmp_project), "registry", "list"])
         assert result.exit_code == 2
         assert "No such option" in result.output
 
@@ -232,9 +228,7 @@ class TestCliSettings:
             "registry_file: custom-registry.yaml\n", encoding="utf-8"
         )
         monkeypatch.chdir(elsewhere)
-        result = runner.invoke(
-            app, ["-r", str(root), "-c", "custom.yml", "registry", "add", "fig"]
-        )
+        result = runner.invoke(app, ["-r", str(root), "-c", "custom.yml", "registry", "add", "fig"])
         assert result.exit_code == 0
         assert (root / "custom-registry.yaml").is_file()
 
@@ -329,9 +323,7 @@ class TestCliRegistry:
     def test_add_conflict_fail(self, tmp_project: Path, monkeypatch):
         monkeypatch.chdir(tmp_project)
         runner.invoke(app, ["registry", "add", "fig1"])
-        result = runner.invoke(
-            app, ["registry", "add", "fig1", "--on-conflict", "fail"]
-        )
+        result = runner.invoke(app, ["registry", "add", "fig1", "--on-conflict", "fail"])
         assert result.exit_code == 1
 
 
@@ -493,7 +485,9 @@ class TestCliBatch:
         (tmp_path / "figures").mkdir()
         good = _write_spec(tmp_path / "good.yaml", "good")
         bad = tmp_path / "bad.yaml"
-        bad.write_text("name: bad\npanels:\n  - name: A\n    plot_type: nonexistent\n", encoding="utf-8")
+        bad.write_text(
+            "name: bad\npanels:\n  - name: A\n    plot_type: nonexistent\n", encoding="utf-8"
+        )
         result = runner.invoke(
             app, ["batch", str(good), str(bad), "-f", "pdf", "--continue-on-error"]
         )

@@ -16,6 +16,7 @@ _F = TypeVar("_F", bound=Callable[..., None])
 
 __all__ = ["register_plot_type", "get_plot_type", "plot_type", "list_plot_types"]
 
+
 def register_plot_type(name: str, fn: Callable[..., None]) -> None:
     """Register a plot function under a string key.
 

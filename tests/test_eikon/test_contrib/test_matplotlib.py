@@ -17,6 +17,7 @@ def _ensure_registered() -> Any:
     import importlib
 
     import eikon.contrib._matplotlib
+
     importlib.reload(eikon.contrib._matplotlib)
     yield
     _clear_registry()
@@ -25,10 +26,19 @@ def _ensure_registered() -> Any:
 class TestMatplotlibPlotTypes:
     """Built-in matplotlib plot types are registered and callable."""
 
-    @pytest.mark.parametrize("name", [
-        "line", "scatter", "bar", "barh", "hist",
-        "heatmap", "contour", "errorbar",
-    ])
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "line",
+            "scatter",
+            "bar",
+            "barh",
+            "hist",
+            "heatmap",
+            "contour",
+            "errorbar",
+        ],
+    )
     def test_registered(self, name: str) -> None:
         fn = get_plot_type(name)
         assert callable(fn)

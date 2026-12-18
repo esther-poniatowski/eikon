@@ -17,8 +17,7 @@ __all__ = ["FigureHandle"]
 
 @dataclass(kw_only=True, slots=True)
 class FigureHandle:
-    """Result of rendering a figure.
-    """
+    """Result of rendering a figure."""
 
     spec: Any
     """The :class:`FigureSpec` that was rendered."""

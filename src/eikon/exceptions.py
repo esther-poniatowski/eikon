@@ -161,9 +161,7 @@ class UnknownPlotTypeError(RenderError):
         self.name = name
         self.available = available
         avail_str = ", ".join(sorted(available)) if available else "(none)"
-        super().__init__(
-            f"Unknown plot type {name!r}. Available types: {avail_str}"
-        )
+        super().__init__(f"Unknown plot type {name!r}. Available types: {avail_str}")
 
 
 # --- Export ---

@@ -12,8 +12,7 @@ __all__ = ["StyleSheet"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class StyleSheet:
-    """Composable style definition for figures.
-    """
+    """Composable style definition for figures."""
 
     name: str
     """Identifier for this style (e.g. ``"publication"``)."""

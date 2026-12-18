@@ -19,8 +19,7 @@ __all__ = ["PanelPlacement", "resolve_placements"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class PanelPlacement:
-    """Resolved position of a panel within the grid.
-    """
+    """Resolved position of a panel within the grid."""
 
     panel_name: str
     """Name of the panel this placement belongs to."""
@@ -89,17 +88,13 @@ def _to_slice(
     if isinstance(value, int):
         if value < 0 or value >= size:
             msg = (
-                f"Panel {panel_name!r}: {axis} index {value} "
-                f"out of bounds for grid size {size}"
+                f"Panel {panel_name!r}: {axis} index {value} " f"out of bounds for grid size {size}"
             )
             raise ValueError(msg)
         return slice(value, value + 1)
 
     start, end = value
     if start < 0 or end > size or start >= end:
-        msg = (
-            f"Panel {panel_name!r}: {axis} span ({start}, {end}) "
-            f"invalid for grid size {size}"
-        )
+        msg = f"Panel {panel_name!r}: {axis} span ({start}, {end}) " f"invalid for grid size {size}"
         raise ValueError(msg)
     return slice(start, end)

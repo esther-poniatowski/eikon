@@ -44,9 +44,7 @@ class TestPipelineExport:
         assert "pdf" in handle.export_paths
         assert handle.export_paths["pdf"].exists()
 
-    def test_export_multiple_formats(
-        self, tmp_path: Path
-    ) -> None:
+    def test_export_multiple_formats(self, tmp_path: Path) -> None:
         register_plot_type("noop", _noop_plot)
         spec = FigureSpec(
             name="multi-fmt",

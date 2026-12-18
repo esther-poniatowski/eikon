@@ -11,8 +11,7 @@ __all__ = ["LayoutSpec"]
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class LayoutSpec:
-    """Declarative specification for a figure's grid layout.
-    """
+    """Declarative specification for a figure's grid layout."""
 
     rows: int = 1
     """Number of grid rows (>= 1)."""

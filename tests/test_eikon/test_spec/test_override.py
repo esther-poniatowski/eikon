@@ -35,12 +35,15 @@ class TestMergeSpecOverride:
             name="fig",
             panels=(PanelSpec(name="A", plot_type="line"),),
         )
-        merged = merge_spec_override(base, {
-            "panels": [
-                {"name": "X", "plot_type": "scatter"},
-                {"name": "Y", "plot_type": "bar"},
-            ],
-        })
+        merged = merge_spec_override(
+            base,
+            {
+                "panels": [
+                    {"name": "X", "plot_type": "scatter"},
+                    {"name": "Y", "plot_type": "bar"},
+                ],
+            },
+        )
         assert len(merged.panels) == 2
         assert merged.panels[0].name == "X"
         assert merged.panels[1].plot_type == "bar"
