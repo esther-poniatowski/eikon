@@ -5,8 +5,7 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.12-blue)](https://www.python.org/)
 [![License: GPL](https://img.shields.io/badge/License-GPL--3.0-yellow.svg)](https://opensource.org/licenses/GPL-3.0)
 
-Defines and exports Matplotlib figures declaratively for reproducible scientific
-visualizations.
+Defines and exports Matplotlib figures declaratively for reproducible scientific visualizations.
 
 ---
 
@@ -24,39 +23,26 @@ visualizations.
 
 ### Motivation
 
-Scientific workflows require reproducible, publication-quality figures with consistent
-styling across analyses. Managing figures manually becomes error-prone as the number of
-panels, conditions, and output formats grows.
+Scientific workflows require reproducible, publication-quality figures with consistent styling across analyses. Managing figures manually becomes error-prone as the number of panels, conditions, and output formats grows.
 
 ### Advantages
 
-- **Declarative specifications** — figures, panels, and export settings are defined as
-  structured YAML objects.
-- **Composable styling** — built-in presets (publication, presentation, poster) and
-  custom YAML style sheets compose freely.
-- **Batch export** — render to PDF, SVG, and PNG with configurable resolution, metadata
-  injection, and filename templates.
-- **Extensibility** — custom plot types register via decorators; data transforms and
-  lifecycle hooks extend the pipeline through entry points.
+- **Declarative specifications** — figures, panels, and export settings are defined as structured YAML objects.
+- **Composable styling** — built-in presets (publication, presentation, poster) and custom YAML style sheets compose freely.
+- **Batch export** — render to PDF, SVG, and PNG with configurable resolution, metadata injection, and filename templates.
+- **Extensibility** — custom plot types register via decorators; data transforms and lifecycle hooks extend the pipeline through entry points.
 
 ---
 
 ## Features
 
-- [x] **Declarative figure specifications**: Define figures with layout, styling, and
-  export settings in YAML or Python.
-- [x] **Data binding**: Specify data sources, column mappings, and reusable transforms
-  for each panel.
-- [x] **Consistent styling**: Apply composable style sheets with built-in presets and
-  custom YAML styles.
-- [x] **Layout management**: Compose multi-panel figures with flexible grids, shared
-  axes, colorbars, and insets.
-- [x] **Export pipeline**: Batch export to PDF, SVG, and PNG with configurable
-  resolution, metadata, and filename templates.
-- [x] **Figure registry**: Track and organize figures across analyses with tags, groups,
-  and a YAML registry manifest.
-- [x] **Extensibility**: Register custom plot types via decorators, add data transforms,
-  and hook into the render/export lifecycle.
+- [x] **Declarative figure specifications**: Define figures with layout, styling, and export settings in YAML or Python.
+- [x] **Data binding**: Specify data sources, column mappings, and reusable transforms for each panel.
+- [x] **Consistent styling**: Apply composable style sheets with built-in presets and custom YAML styles.
+- [x] **Layout management**: Compose multi-panel figures with flexible grids, shared axes, colorbars, and insets.
+- [x] **Export pipeline**: Batch export to PDF, SVG, and PNG with configurable resolution, metadata, and filename templates.
+- [x] **Figure registry**: Track and organize figures across analyses with tags, groups, and a YAML registry manifest.
+- [x] **Extensibility**: Register custom plot types via decorators, add data transforms, and hook into the render/export lifecycle.
 
 ---
 
@@ -92,8 +78,7 @@ eikon render specs/example.yaml --format pdf --format svg
 | [CLI Reference](docs/guide/cli.md) | Full command registry and options |
 | [Extensions](docs/guide/extensions.md) | Custom plot types, transforms, hooks |
 
-Full API documentation and rendered guides are also available at
-[esther-poniatowski.github.io/eikon](https://esther-poniatowski.github.io/eikon/).
+Full API documentation and rendered guides are also available at [esther-poniatowski.github.io/eikon](https://esther-poniatowski.github.io/eikon/).
 
 ---
 
@@ -109,8 +94,7 @@ Contribution guidelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Author**: @esther-poniatowski
 
-For academic use, the GitHub "Cite this repository" feature generates citations in
-various formats. The [citation metadata](CITATION.cff) file is also available.
+For academic use, the GitHub "Cite this repository" feature generates citations in various formats. The [citation metadata](CITATION.cff) file is also available.
 
 ### Third-Party Dependencies
 
@@ -124,5 +108,4 @@ various formats. The [citation metadata](CITATION.cff) file is also available.
 
 ## License
 
-This project is licensed under the terms of the
-[GNU General Public License v3.0](LICENSE).
+This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE).

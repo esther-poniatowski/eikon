@@ -1,7 +1,6 @@
 # Eikon
 
-Defines and exports Matplotlib figures declaratively for reproducible scientific
-visualizations.
+Defines and exports Matplotlib figures declaratively for reproducible scientific visualizations.
 
 ## User Guide
 

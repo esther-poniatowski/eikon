@@ -1,11 +1,8 @@
 # Usage
 
-Eikon manages scientific figures through a declarative workflow: define figure
-specifications in YAML, apply composable styles, and export to multiple formats.
-Both a CLI and a Python API expose the same functionality.
+Eikon manages scientific figures through a declarative workflow: define figure specifications in YAML, apply composable styles, and export to multiple formats. Both a CLI and a Python API expose the same functionality.
 
-For the full command registry, refer to [CLI Reference](cli.md). For the project
-configuration file and the export defaults, refer to [Configuration](configuration.md).
+For the full command registry, refer to [CLI Reference](cli.md). For the project configuration file and the export defaults, refer to [Configuration](configuration.md).
 
 ## Setting Up a Project
 
@@ -29,8 +26,7 @@ my-figures/
 
 ## Registering a Plot Type
 
-Every panel requires a plot function. Custom plot types register via the
-`@plot_type` decorator:
+Every panel requires a plot function. Custom plot types register via the `@plot_type` decorator:
 
 ```python
 from eikon.ext import plot_type
@@ -44,8 +40,7 @@ def draw_line(ax, /, **kwargs):
     ax.set_ylabel("Y")
 ```
 
-Eikon ships built-in wrappers for common matplotlib and seaborn plot types (see
-[Extensions](extensions.md)).
+Eikon ships built-in wrappers for common matplotlib and seaborn plot types (see [Extensions](extensions.md)).
 
 ## Writing a Figure Specification
 
@@ -59,8 +54,7 @@ panels:
     plot_type: my_line
 ```
 
-The specification defines the figure declaratively: panel layout, plot types,
-data bindings, styling, and export settings all reside in the YAML file.
+The specification defines the figure declaratively: panel layout, plot types, data bindings, styling, and export settings all reside in the YAML file.
 
 ## Rendering a Figure
 
@@ -80,8 +74,7 @@ print(handle.export_paths)
 handle.close()
 ```
 
-The exported files appear in the `figures/` directory (configurable via
-`eikon.yml`).
+The exported files appear in the `figures/` directory (configurable via `eikon.yml`).
 
 ## Composing Multi-Panel Figures
 
@@ -114,14 +107,11 @@ Composable style sheets control how figures look:
 style: publication
 ```
 
-Built-in presets include `publication`, `presentation`, and `poster`. Custom
-styles are defined as YAML files in the `styles/` directory. See
-[Styles](styles.md) for the full reference.
+Built-in presets include `publication`, `presentation`, and `poster`. Custom styles are defined as YAML files in the `styles/` directory. See [Styles](styles.md) for the full reference.
 
 ## Batch Export
 
-The export pipeline supports multiple formats, resolution settings, and embedded
-metadata in a single invocation:
+The export pipeline supports multiple formats, resolution settings, and embedded metadata in a single invocation:
 
 ```sh
 eikon render specs/ --format pdf --format svg --format png
@@ -136,8 +126,7 @@ eikon registry list
 eikon registry add specs/first-figure.yaml --tags analysis,main
 ```
 
-The registry manifest (`eikon-registry.yaml`) provides a structured index of all
-figures in the project. See [Registry](registry.md) for the full reference.
+The registry manifest (`eikon-registry.yaml`) provides a structured index of all figures in the project. See [Registry](registry.md) for the full reference.
 
 ## Next Steps
 
