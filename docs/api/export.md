@@ -19,7 +19,7 @@ Export configuration dataclasses.
 
 <a id="eikon.export._config.CollisionMode"></a>
 
-### *class* eikon.export._config.CollisionMode(\*values)
+### *class* eikon.export._config.CollisionMode
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 

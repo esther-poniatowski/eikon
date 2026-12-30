@@ -14,7 +14,7 @@ Shared type aliases and enumerations used across the eikon package.
 
 <a id="eikon._types.ExportFormat"></a>
 
-### *class* eikon._types.ExportFormat(\*values)
+### *class* eikon._types.ExportFormat
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 

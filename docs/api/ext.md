@@ -203,7 +203,7 @@ render/export pipeline without modifying eikon source.
 
 <a id="eikon.ext._hooks.HookName"></a>
 
-### *class* eikon.ext._hooks.HookName(\*values)
+### *class* eikon.ext._hooks.HookName
 
 Bases: [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
